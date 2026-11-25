@@ -5,7 +5,7 @@ import asyncHandler from "../utils/asyncHandler.js"
 import ApiResponse from "../utils/apiResponse.js";
 import ApiError from "../utils/apiError.js";
 import { sendEmail, emailVerificationContent, passwordResetContent } from "../utils/sendEmail.js";
-import { authRoute } from "../utils/routeConstants.js";
+import { authRoute } from "../../../shared/constants/apiEndPoints.ts";
 
 const cookieOptions = {
     httpOnly: true,

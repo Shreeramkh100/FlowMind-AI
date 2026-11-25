@@ -1,5 +1,5 @@
 import { body } from 'express-validator';
-import { passwordCondition } from '../utils/validationRules.js';
+import { passwordCondition } from '../../../shared/constants/dataValidation.ts';
 
 const userAuthenticationValidator = () => {
     return [

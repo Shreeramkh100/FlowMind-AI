@@ -22,10 +22,10 @@ authRouter
     .route('/verify-email/:verificationToken')
     .get(verifyEmail)
 authRouter
-    .route('/forgot-password')
+    .route('/password/forgot-password')
     .post(requestResetPasswordValiadtor(), validate, requestResetPassword)
 authRouter
-    .route('/reset-password/:resetToken')
+    .route('/password/reset-password/:resetToken')
     .post(resetPasswordValidator(), validate, resetPassword)
 
 //Secure Routes

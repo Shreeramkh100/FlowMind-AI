@@ -1,22 +1,25 @@
 import { body } from 'express-validator';
-import { passwordCondition } from '../../../shared/constants/dataValidation.ts';
+
+export const passwordCondition = {
+    minLength: 8,
+    minLowercase: 1,
+    minUppercase: 1,
+    minNumbers: 1,
+    minSymbols: 1,
+};
 
 const userAuthenticationValidator = () => {
     return [
         body("email")
             .trim()
             .notEmpty()
-            .withMessage("Email is mandatory")
-            .isEmail()
-            .withMessage("Email is Invalid"),
-
+            .withMessage("Email is mandatory"),
+        
         body("password")
             .notEmpty()
             .withMessage("Password is mandatory")
             .matches(/^\S+$/)
             .withMessage("Password must not contain spaces")
-            .isStrongPassword(passwordCondition)
-            .withMessage("Password must be strong"),
     ]
 }
 

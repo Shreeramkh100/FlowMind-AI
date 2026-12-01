@@ -22,7 +22,7 @@ app.use(cors({
 import healthCheckRouter from "./routes/healthCheck.routes.js";
 import authRouter from "./routes/auth.routes.js";
 import projectRouter from "./routes/project.routes.js";
-import { healthCheckRoute, authRoute, projectRoute } from "../../shared/constants/apiEndPoints.ts";
+import { healthCheckRoute, authRoute, projectRoute } from "../src/utils/apiEndpoints.js";
 
 //Helathcheck route
 app.use(healthCheckRoute, healthCheckRouter);

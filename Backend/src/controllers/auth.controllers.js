@@ -1,11 +1,11 @@
 import crypto from 'crypto';
 import jwt from "jsonwebtoken";
 import User from "../models/users.models.js";
-import asyncHandler from "../utils/asyncHandler.js"
-import ApiResponse from "../utils/apiResponse.js";
+import { authResetPasswordRoute, authVerifyEmailRoute } from "../utils/apiEndpoints.js";
 import ApiError from "../utils/apiError.js";
-import { sendEmail, emailVerificationContent, passwordResetContent } from "../utils/sendEmail.js";
-import { authRoute } from "../../../shared/constants/apiEndPoints.ts";
+import ApiResponse from "../utils/apiResponse.js";
+import asyncHandler from "../utils/asyncHandler.js";
+import { emailVerificationContent, passwordResetContent, sendEmail } from "../utils/sendEmail.js";
 
 const cookieOptions = {
     httpOnly: true,
@@ -72,7 +72,7 @@ const registerUser = asyncHandler(async (req, res) => {
         subject: "Verify your email for Registration",
         mailgenContent: emailVerificationContent(
             user.userName,
-            `${req.protocol}://${req.host}${authRoute}verify-email/${unhashedToken}`
+            `${req.headers.origin}${authVerifyEmailRoute}${unhashedToken}`
         )
     })
 
@@ -234,7 +234,7 @@ const resendVerifyEmail = asyncHandler(async (req, res) => {
         subject: "Verify your email for Registration",
         mailgenContent: emailVerificationContent(
             user.userName,
-            `${req.protocol}://${req.host}${authRoute}verify-email/${unhashedToken}`
+            `${req.headers.origin}${authVerifyEmailRoute}${unhashedToken}`
         )
     });
 
@@ -304,7 +304,7 @@ const requestResetPassword = asyncHandler(async (req, res) => {
         subject: "Reset your Password",
         mailgenContent: passwordResetContent(
             user.userName,
-            `${req.protocol}://${req.host}${authRoute}reset-password/${unhashedToken}`
+            `${req.headers.origin}${authResetPasswordRoute}${unhashedToken}`
         )
     })
 
@@ -356,4 +356,5 @@ const resetPassword = asyncHandler(async (req, res) => {
         .json(new ApiResponse(200, "Password reset successfully"))
 })
 
-export { registerUser, loginUser, logoutUser, getCurrentUser, refreshAccessToken, verifyEmail, resendVerifyEmail, changePassword, requestResetPassword, resetPassword };
+export { changePassword, getCurrentUser, loginUser, logoutUser, refreshAccessToken, registerUser, requestResetPassword, resendVerifyEmail, resetPassword, verifyEmail };
+

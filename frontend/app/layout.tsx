@@ -1,6 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
+
 import "./globals.css";
 import { Toaster } from "sonner";
+
 import { ThemeProvider } from "@/components/providers/themeProvider";
 
 const geistSans = Geist({
@@ -22,13 +24,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
-        {children}
-        <Toaster
-          position="top-right"
-          richColors
-          closeButton
-          duration={3000}
-        />
+          {children}
+          <Toaster position="top-right" richColors closeButton duration={3000} />
         </ThemeProvider>
       </body>
     </html>

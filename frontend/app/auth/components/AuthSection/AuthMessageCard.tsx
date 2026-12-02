@@ -1,6 +1,7 @@
+import { CheckCircle2, Loader2, Mail, XCircle } from "lucide-react";
+
 import { Card, CardContent } from "@/components/ui/card";
 import { type AuthMessageStatus } from "@/utils/types/auth.types";
-import { CheckCircle2, Loader2, Mail, XCircle } from "lucide-react";
 
 interface AuthStatusCardProps {
   status: AuthMessageStatus;
@@ -32,13 +33,7 @@ const statusConfig = {
   },
 };
 
-export default function AuthStatusCard({
-  status,
-  title,
-  message,
-  footer,
-}: AuthStatusCardProps) {
-
+export default function AuthStatusCard({ status, title, message, footer }: AuthStatusCardProps) {
   const { icon: StatusIcon, iconClassName, iconBgClassName } = statusConfig[status];
 
   return (
@@ -49,26 +44,15 @@ export default function AuthStatusCard({
     >
       <CardContent className="flex flex-col items-center gap-5 pt-8 pb-8 text-center">
         <div className={`flex size-16 items-center justify-center rounded-full ${iconBgClassName}`}>
-          <StatusIcon
-            className={`size-9 ${iconClassName}`}
-            aria-hidden="true"
-          />
+          <StatusIcon className={`size-9 ${iconClassName}`} aria-hidden="true" />
         </div>
 
         <div className="space-y-2">
-          <h2 className="text-xl font-semibold">
-            {title}
-          </h2>
+          <h2 className="text-xl font-semibold">{title}</h2>
 
-          <p className="text-sm text-muted-foreground">
-            {message}
-          </p>
+          <p className="text-sm text-muted-foreground">{message}</p>
 
-          {footer && (
-            <p className="text-xs text-muted-foreground">
-              {footer}
-            </p>
-          )}
+          {footer && <p className="text-xs text-muted-foreground">{footer}</p>}
         </div>
       </CardContent>
     </Card>

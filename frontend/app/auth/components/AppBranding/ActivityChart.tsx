@@ -15,17 +15,8 @@ export default function ActivityChart() {
   return (
     <div className="h-36 w-full">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart
-          data={chartData}
-          margin={{ top: 8, right: 4, bottom: 0, left: 4 }}
-          barCategoryGap="25%"
-        >
-          <Bar
-            dataKey="value"
-            fill="var(--primary)"
-            radius={[5, 5, 0, 0]}
-            animationDuration={1000}
-          />
+        <BarChart data={chartData} margin={{ top: 8, right: 4, bottom: 0, left: 4 }} barCategoryGap="25%">
+          <Bar dataKey="value" fill="var(--primary)" radius={[5, 5, 0, 0]} animationDuration={1000} />
         </BarChart>
       </ResponsiveContainer>
     </div>

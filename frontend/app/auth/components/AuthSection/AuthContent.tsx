@@ -1,6 +1,9 @@
-import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
 import type { ReactNode } from "react";
+
+import Link from "next/link";
+
+import { ArrowLeft } from "lucide-react";
+
 import AuthNavigation from "./AuthNavigation";
 
 interface AuthContentProps {
@@ -23,13 +26,9 @@ export default function AuthContent({
   return (
     <div className="w-full max-w-110 space-y-7">
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">
-          {title}
-        </h1>
+        <h1 className="text-3xl font-bold tracking-tight text-foreground">{title}</h1>
 
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          {description}
-        </p>
+        <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
       </div>
 
       {activeTab ? (
@@ -48,7 +47,7 @@ export default function AuthContent({
           {backLabel}
         </Link>
       )}
-      
+
       {children}
     </div>
   );

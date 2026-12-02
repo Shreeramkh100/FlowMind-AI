@@ -1,6 +1,7 @@
+import type { ReactNode } from "react";
+
 import AuthBranding from "@/app/auth/components/AppBranding/AuthBranding";
 import { ThemeToggle } from "@/components/custom/ThemeToggle";
-import type { ReactNode } from "react";
 
 interface AuthLayoutProps {
   children: ReactNode;
@@ -12,7 +13,7 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
       <div className="grid min-h-[calc(100dvh-1rem)] grid-cols-1 xl:grid-cols-[42%_58%]">
         {/* Branding panel */}
         <aside className="hidden min-h-0 p-2 xl:flex">
-          <div className="flex min-h-[calc(100dvh-2rem)] w-full flex-col rounded-2xl bg-muted p-8 2xl:p-10">
+          <div className="flex h-[calc(100dvh-2rem)] w-full flex-col rounded-2xl bg-muted p-8 2xl:p-10">
             <AuthBranding />
           </div>
         </aside>

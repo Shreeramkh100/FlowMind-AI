@@ -1,22 +1,20 @@
 "use client";
-import { zodResolver } from "@hookform/resolvers/zod";
-import axios from "axios";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import axios from "axios";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
+import { loginDefaultValues, loginFields } from "@/app/auth/login/login.fieldConfig";
+import { loginSchema, type LoginFormValues } from "@/app/auth/login/login.validation";
 import PasswordInput from "@/components/custom/PasswordInput";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-
 import { loginUser } from "@/services/auth/auth.services";
-
-import { loginDefaultValues, loginFields } from "@/app/auth/login/login.fieldConfig";
-import { loginSchema, type LoginFormValues } from "@/app/auth/login/login.validation";
-
 import { ERROR_MESSAGES } from "@/utils/constants/errorMessages";
 import { type APIResponse } from "@/utils/types/auth.types";
 
@@ -34,9 +32,7 @@ export default function LoginForm() {
       toast.success(response.message);
       router.replace("/projects");
     } catch (error) {
-      const message = axios.isAxiosError<APIResponse>(error)
-        ? error.response?.data?.message
-        : undefined;
+      const message = axios.isAxiosError<APIResponse>(error) ? error.response?.data?.message : undefined;
       toast.error(message ?? ERROR_MESSAGES.LOGIN);
     }
   }
@@ -54,9 +50,7 @@ export default function LoginForm() {
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
                     <div className="flex items-center justify-between">
-                      <FieldLabel htmlFor={item.id}>
-                        {item.title}
-                      </FieldLabel>
+                      <FieldLabel htmlFor={item.id}>{item.title}</FieldLabel>
 
                       {item.id === "password" && (
                         <Link
@@ -88,20 +82,14 @@ export default function LoginForm() {
                       />
                     )}
 
-                    {fieldState.invalid && (
-                      <FieldError errors={[fieldState.error]} />
-                    )}
+                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                   </Field>
                 )}
               />
             ))}
           </FieldGroup>
 
-          <Button
-            type="submit"
-            className="w-full"
-            disabled={form.formState.isSubmitting}
-          >
+          <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
             {form.formState.isSubmitting ? "Logging in..." : "Login"}
           </Button>
         </CardContent>

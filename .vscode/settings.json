@@ -10,10 +10,6 @@
   },
 
   "editor.codeActionsOnSave": {
-    "source.organizeImports": "explicit",
     "source.fixAll.eslint": "explicit"
-  },
-
-  "js/ts.updateImportsOnFileMove.enabled": "always",
-  "js/ts.preferences.importModuleSpecifier": "non-relative"
+  }
 }

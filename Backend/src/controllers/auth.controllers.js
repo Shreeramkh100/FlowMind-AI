@@ -190,23 +190,37 @@ const verifyEmail = asyncHandler(async (req, res) => {
   // Hash the incoming token to match the stored hash
   const generatedHashedToken = crypto.createHash("sha256").update(unhashedToken).digest("hex");
 
-  // Find the user with a matching, unexpired verification token
-  const user = await User.findOne({
-    emailVerificationToken: generatedHashedToken,
-    emailVerificationExpiry: { $gt: Date.now() },
-  });
+  // Atomically find and verify the user with a matching, unexpired token
+  const user = await User.findOneAndUpdate(
+    {
+      emailVerificationToken: generatedHashedToken,
+      emailVerificationExpiry: { $gt: Date.now() },
+      isEmailVerified: false,
+    },
+    {
+      $set: {
+        isEmailVerified: true,
+      },
+    },
+    { new: true },
+  );
 
-  if (!user) {
+  // Check if the email was already verified
+  const alreadyVerified =
+    !user &&
+    (await User.exists({
+      emailVerificationToken: generatedHashedToken,
+      emailVerificationExpiry: { $gt: Date.now() },
+      isEmailVerified: true,
+    }));
+
+  if (!user && !alreadyVerified) {
     throw new ApiError(400, "Invalid or expired email verification token");
   }
 
-  user.isEmailVerified = true;
-  user.emailVerificationToken = null;
-  user.emailVerificationExpiry = null;
+  const message = user ? "Email verified successfully" : "Email is already verified";
 
-  await user.save({ validateBeforeSave: false });
-
-  return res.status(200).json(new ApiResponse(200, "Email verified successfully"));
+  return res.status(200).json(new ApiResponse(200, message));
 });
 
 const resendVerifyEmail = asyncHandler(async (req, res) => {

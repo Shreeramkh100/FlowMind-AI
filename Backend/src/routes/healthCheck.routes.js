@@ -3,7 +3,6 @@ import healthCheck from "../controllers/healthCheck.controllers.js";
 
 const healthCheckRouter = Router();
 
-healthCheckRouter
-.route("/").get(healthCheck);
+healthCheckRouter.route("/").get(healthCheck);
 
 export default healthCheckRouter;

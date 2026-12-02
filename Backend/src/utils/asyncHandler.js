@@ -1,10 +1,8 @@
 //Approach 1 : Promise
 const asyncHandler = (requestHandler) => {
-    return (req, res, next) => {
-        Promise
-            .resolve(requestHandler(req, res, next))
-            .catch((err) => next(err))
-    }
+  return (req, res, next) => {
+    Promise.resolve(requestHandler(req, res, next)).catch((err) => next(err));
+  };
 };
 // Approach 2 : Try Catch
 // const asyncHandler=(fn)=>async (req,res,next)=>{

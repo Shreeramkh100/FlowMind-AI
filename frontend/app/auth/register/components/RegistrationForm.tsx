@@ -1,7 +1,8 @@
 "use client";
+import { useRouter } from "next/navigation";
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
-import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -10,14 +11,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-
 import { registerUser } from "@/services/auth/auth.services";
+import { ERROR_MESSAGES } from "@/utils/constants/errorMessages";
+import { type APIResponse } from "@/utils/types/auth.types";
 
 import { registrationDefaultValues, registrationFields } from "../registration.fieldConfig";
 import { registrationSchema, type RegistrationFormValues } from "../registration.validation";
 
-import { ERROR_MESSAGES } from "@/utils/constants/errorMessages";
-import { type APIResponse } from "@/utils/types/auth.types";
 
 export default function RegistrationForm() {
   const router = useRouter();
@@ -33,9 +33,7 @@ export default function RegistrationForm() {
       toast.success(response.message);
       router.replace("/auth/verify-email");
     } catch (error) {
-      const message = axios.isAxiosError<APIResponse>(error)
-        ? error.response?.data?.message
-        : undefined;
+      const message = axios.isAxiosError<APIResponse>(error) ? error.response?.data?.message : undefined;
       toast.error(message ?? ERROR_MESSAGES.REGISTRATION);
     }
   }
@@ -52,9 +50,7 @@ export default function RegistrationForm() {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor={item.id}>
-                      {item.title}
-                    </FieldLabel>
+                    <FieldLabel htmlFor={item.id}>{item.title}</FieldLabel>
 
                     {item.type === "password" ? (
                       <PasswordInput
@@ -77,20 +73,14 @@ export default function RegistrationForm() {
                       />
                     )}
 
-                    {fieldState.invalid && (
-                      <FieldError errors={[fieldState.error]} />
-                    )}
+                    {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                   </Field>
                 )}
               />
             ))}
           </FieldGroup>
 
-          <Button
-            type="submit"
-            className="w-full"
-            disabled={form.formState.isSubmitting}
-          >
+          <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
             {form.formState.isSubmitting ? "Creating account..." : "Create Account"}
           </Button>
         </CardContent>

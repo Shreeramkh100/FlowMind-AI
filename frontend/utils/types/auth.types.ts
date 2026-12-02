@@ -1,8 +1,8 @@
 export type VerificationStatus = "loading" | "success" | "error";
 
-export type AuthMessageStatus =
-  | VerificationStatus
-  | "notice";
+export type ForgotPasswordStatus = "loading" | "notice" | "error";
+
+export type AuthMessageStatus = VerificationStatus | "notice";
 
 export interface APIResponse {
   statusCode: number;

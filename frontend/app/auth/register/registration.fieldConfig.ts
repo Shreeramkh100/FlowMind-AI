@@ -1,4 +1,5 @@
 import type { HTMLInputTypeAttribute } from "react";
+
 import type { RegistrationFormValues } from "./registration.validation";
 
 type RegistrationField = {

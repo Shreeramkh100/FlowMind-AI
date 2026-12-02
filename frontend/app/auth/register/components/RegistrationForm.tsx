@@ -18,7 +18,6 @@ import { type APIResponse } from "@/utils/types/auth.types";
 import { registrationDefaultValues, registrationFields } from "../registration.fieldConfig";
 import { registrationSchema, type RegistrationFormValues } from "../registration.validation";
 
-
 export default function RegistrationForm() {
   const router = useRouter();
 

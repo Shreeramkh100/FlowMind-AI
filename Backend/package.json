@@ -27,9 +27,6 @@
     "dev": "node --watch --env-file=.env src/index.js",
     "start": "node src/index.js"
   },
-  "devDependencies": {
-    "prettier": "3.9.6"
-  },
   "dependencies": {
     "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",

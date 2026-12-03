@@ -18,7 +18,7 @@ import {
   userRegistrationValidator,
   userAuthenticationValidator,
   changePasswordValidator,
-  requestResetPasswordValiadtor,
+  requestResetPasswordValidator,
   resetPasswordValidator,
 } from "../validators/auth.validators.js";
 import verifyJWT from "../middlewares/auth.middlewares.js";
@@ -30,7 +30,7 @@ authRouter.route("/register").post(userRegistrationValidator(), validate, regist
 authRouter.route("/login").post(userAuthenticationValidator(), validate, loginUser);
 authRouter.route("/refresh-token").post(refreshAccessToken);
 authRouter.route("/verify-email/:verificationToken").get(verifyEmail);
-authRouter.route("/password/forgot-password").post(requestResetPasswordValiadtor(), validate, requestResetPassword);
+authRouter.route("/password/forgot-password").post(requestResetPasswordValidator(), validate, requestResetPassword);
 authRouter.route("/password/reset-password/:resetToken").post(resetPasswordValidator(), validate, resetPassword);
 
 //Secure Routes

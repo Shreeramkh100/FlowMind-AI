@@ -1,88 +1,118 @@
 import { body } from "express-validator";
 
-export const passwordCondition = {
-  minLength: 8,
-  minLowercase: 1,
-  minUppercase: 1,
-  minNumbers: 1,
-  minSymbols: 1,
+export const AUTH_RULES = {
+  password: {
+    minLength: 8,
+    maxLength: 20,
+  },
+  userName: {
+    minLength: 5,
+    maxLength: 15,
+  },
+  fullName: {
+    minLength: 5,
+    maxLength: 25,
+  },
+  passwordRegex: {
+    lowercase: /[a-z]/,
+    uppercase: /[A-Z]/,
+    number: /[0-9]/,
+    symbol: /[^a-zA-Z0-9\s]/,
+    noWhitespace: /^\S+$/,
+  },
 };
 
-const userAuthenticationValidator = () => {
-  return [
-    body("email").trim().notEmpty().withMessage("Email is mandatory"),
+const emailValidation = (field = "email", label = "Email") =>
+  body(field)
+    .trim()
+    .notEmpty()
+    .withMessage(`${label} is mandatory`)
+    .bail()
+    .isEmail()
+    .withMessage(`${label} is invalid`);
 
-    body("password")
-      .notEmpty()
-      .withMessage("Password is mandatory")
-      .matches(/^\S+$/)
-      .withMessage("Password must not contain spaces"),
-  ];
-};
+const fullNameValidation = (field = "fullName", label = "Full name") =>
+  body(field)
+    .trim()
+    .notEmpty()
+    .withMessage(`${label} is mandatory`)
+    .bail()
+    .isLength({
+      min: AUTH_RULES.fullName.minLength,
+      max: AUTH_RULES.fullName.maxLength,
+    })
+    .withMessage(
+      `${label} must be between ${AUTH_RULES.fullName.minLength} and ${AUTH_RULES.fullName.maxLength} characters`,
+    );
 
-const userRegistrationValidator = () => {
-  return [
-    body("fullName").trim().notEmpty().withMessage("Full name is mandatory"),
+const userNameValidation = (field = "userName", label = "Username") =>
+  body(field)
+    .trim()
+    .notEmpty()
+    .withMessage(`${label} is mandatory`)
+    .bail()
+    .isLength({
+      min: AUTH_RULES.userName.minLength,
+      max: AUTH_RULES.userName.maxLength,
+    })
+    .withMessage(
+      `${label} must be between ${AUTH_RULES.userName.minLength} and ${AUTH_RULES.userName.maxLength} characters`,
+    );
 
-    body("userName")
-      .trim()
-      .notEmpty()
-      .withMessage("Username is mandatory")
-      .isLength({ min: 5 })
-      .withMessage("Username must have atleast 5 characters"),
+const strongPasswordValidation = (field = "password", label = "Password") =>
+  body(field)
+    .trim()
+    .notEmpty()
+    .withMessage(`${label} is mandatory`)
+    .bail()
+    .isLength({
+      min: AUTH_RULES.password.minLength,
+      max: AUTH_RULES.password.maxLength,
+    })
+    .withMessage(
+      `${label} must be between ${AUTH_RULES.password.minLength} and ${AUTH_RULES.password.maxLength} characters`,
+    )
+    .bail()
+    .matches(AUTH_RULES.passwordRegex.lowercase)
+    .withMessage(`${label} must contain at least one lowercase letter`)
+    .bail()
+    .matches(AUTH_RULES.passwordRegex.uppercase)
+    .withMessage(`${label} must contain at least one uppercase letter`)
+    .bail()
+    .matches(AUTH_RULES.passwordRegex.number)
+    .withMessage(`${label} must contain at least one number`)
+    .bail()
+    .matches(AUTH_RULES.passwordRegex.symbol)
+    .withMessage(`${label} must contain at least one symbol`)
+    .bail()
+    .matches(AUTH_RULES.passwordRegex.noWhitespace)
+    .withMessage(`${label} must not contain spaces`);
 
-    body("email").trim().notEmpty().withMessage("Email is mandatory").isEmail().withMessage("Email is Invalid"),
+const requiredPasswordValidation = (field = "password", label = "Password") =>
+  body(field).trim().notEmpty().withMessage(`${label} is mandatory`);
 
-    body("password")
-      .notEmpty()
-      .withMessage("Password is mandatory")
-      .matches(/^\S+$/)
-      .withMessage("Password must not contain spaces")
-      .isStrongPassword(passwordCondition)
-      .withMessage("Password must be strong"),
-  ];
-};
+const userAuthenticationValidator = () => [emailValidation("email"), requiredPasswordValidation("password")];
 
-const changePasswordValidator = () => {
-  return [
-    body("password")
-      .notEmpty()
-      .withMessage("Old Password is mandatory")
-      .matches(/^\S+$/)
-      .withMessage("Password must not contain spaces")
-      .isStrongPassword(passwordCondition)
-      .withMessage("Password must be strong"),
+const userRegistrationValidator = () => [
+  fullNameValidation("fullName"),
+  userNameValidation("userName"),
+  emailValidation("email"),
+  strongPasswordValidation("password"),
+];
 
-    body("newPassword")
-      .notEmpty()
-      .withMessage("New Password is mandatory")
-      .matches(/^\S+$/)
-      .withMessage("Password must not contain spaces")
-      .isStrongPassword(passwordCondition)
-      .withMessage("Password must be strong"),
-  ];
-};
+const changePasswordValidator = () => [
+  requiredPasswordValidation("password", "Old Password"),
+  strongPasswordValidation("newPassword", "New Password"),
+];
 
-const requestResetPasswordValiadtor = () => {
-  return [body("email").trim().notEmpty().withMessage("Email is mandatory").isEmail().withMessage("Email is Invalid")];
-};
+const requestResetPasswordValidator = () => [emailValidation("email")];
 
-const resetPasswordValidator = () => {
-  return [
-    body("newPassword")
-      .notEmpty()
-      .withMessage("Password is mandatory")
-      .matches(/^\S+$/)
-      .withMessage("Password must not contain spaces")
-      .isStrongPassword(passwordCondition)
-      .withMessage("Password must be strong"),
-  ];
-};
+const resetPasswordValidator = () => [strongPasswordValidation("newPassword", "New password")];
 
 export {
   userRegistrationValidator,
   userAuthenticationValidator,
   changePasswordValidator,
-  requestResetPasswordValiadtor,
+  requestResetPasswordValidator,
   resetPasswordValidator,
 };

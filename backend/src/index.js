@@ -1,14 +1,21 @@
 import app from "./app.js";
-import DBConnection from "./db/dbConnection.js";
+import DBConnection from "./config/dbConnection.js";
+import RedisConnection from "./config/redisConnection.js";
+
 const PORT = process.env.PORT || 1002;
 
-DBConnection()
-  .then(() => {
+async function startServer() {
+  try {
+    await DBConnection();
+    await RedisConnection();
+
     app.listen(PORT, () => {
       console.log(`Server is listening on port ${PORT}`);
     });
-  })
-  .catch((error) => {
-    console.error("DB Connection Failed ❌ :", error);
+  } catch (error) {
+    console.error("Server Startup Failed ❌ :", error);
     process.exit(1); //Terminates Node
-  });
+  }
+}
+
+startServer();

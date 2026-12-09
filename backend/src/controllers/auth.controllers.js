@@ -6,6 +6,7 @@ import ApiError from "../utils/apiError.js";
 import ApiResponse from "../utils/apiResponse.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import { emailVerificationContent, passwordResetContent, sendEmail } from "../utils/sendEmail.js";
+import { redis } from "../config/redisConnection.js";
 
 const cookieOptions = {
   httpOnly: true,
@@ -116,11 +117,24 @@ const loginUser = asyncHandler(async (req, res) => {
 });
 
 const logoutUser = asyncHandler(async (req, res) => {
-  // Get the authenticated user's ID from the verifyJWT middleware
+  // Get the authenticated user's ID and accessToken from the verifyJWT middleware
   const userId = req.user._id;
+  const accessToken = req.accessToken;
+
+  // Decode access token to get expiry for Redis TTL
+  const decodedAccessToken = jwt.decode(accessToken);
+  const remainingSeconds = decodedAccessToken.exp - Math.floor(Date.now() / 1000);
+
+  // Blacklist access token in Redis until expiry
+  if (remainingSeconds > 0) {
+    const tokenHash = crypto.createHash("sha256").update(accessToken).digest("hex");
+    const blacklistKey = `blacklist:${userId}:${tokenHash}`;
+
+    await redis.set(blacklistKey, "1", "EX", remainingSeconds);
+  }
 
   // Invalidate the user's refresh token in the database
-  await User.findByIdAndUpdate(userId, { $set: { refreshToken: null } }, { new: true });
+  await User.findByIdAndUpdate(userId, { $set: { refreshToken: null } });
 
   // Clear both authentication cookies from the browser
   return res

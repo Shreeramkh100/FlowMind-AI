@@ -1,7 +1,9 @@
+import crypto from "crypto";
 import asyncHandler from "../utils/asyncHandler.js";
 import User from "../models/users.models.js";
 import ApiError from "../utils/apiError.js";
 import jwt from "jsonwebtoken";
+import { redis } from "../config/redisConnection.js";
 
 const verifyJWT = asyncHandler(async (req, res, next) => {
   // Extract access token from cookies (Web) or Authorization header (Mobile)
@@ -20,6 +22,17 @@ const verifyJWT = asyncHandler(async (req, res, next) => {
     throw new ApiError(401, "Invalid or expired access token");
   }
 
+  // Generate hash of access token
+  const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
+
+  // Check Redis blacklist
+  const blacklistKey = `blacklist:${decodedToken._id}:${tokenHash}`;
+  const isBlacklisted = await redis.exists(blacklistKey);
+
+  if (isBlacklisted) {
+    throw new ApiError(401, "Access token has been revoked");
+  }
+
   const user = await User.findById(decodedToken._id).select(
     "-isEmailVerified -refreshToken -emailVerificationExpiry -emailVerificationToken",
   );
@@ -30,6 +43,7 @@ const verifyJWT = asyncHandler(async (req, res, next) => {
 
   // Attach user for downstream controllers
   req.user = user;
+  req.accessToken = token;
 
   return next();
 });

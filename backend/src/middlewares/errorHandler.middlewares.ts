@@ -1,6 +1,7 @@
+import type { ErrorRequestHandler } from "express";
 import ApiError from "../utils/apiError.js";
 
-const errorHandler = (error, req, res, next) => {
+const errorHandler: ErrorRequestHandler = (error, req, res, next) => {
   const isApiError = error instanceof ApiError;
   const statusCode = isApiError ? error.statusCode : 500;
 

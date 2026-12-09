@@ -12,7 +12,7 @@ async function startServer() {
     app.listen(PORT, () => {
       console.log(`Server is listening on port ${PORT}`);
     });
-  } catch (error) {
+  } catch (error: unknown) {
     console.error("Server Startup Failed ❌ :", error);
     process.exit(1); //Terminates Node
   }

@@ -2,23 +2,40 @@ import Mailgen from "mailgen"; //Generate Email
 import nodemailer from "nodemailer"; //Send Email
 import { fromEmailId } from "./constants.js";
 
+// Define email options
+interface SendEmailOptions {
+  toEmailId: string;
+  subject: string;
+  mailgenContent: Mailgen.Content;
+}
+
+// Validate environment variables
+const MAILTRAP_HOST = process.env.MAILTRAP_HOST;
+const MAILTRAP_PORT = Number(process.env.MAILTRAP_PORT);
+const MAILTRAP_USERNAME = process.env.MAILTRAP_USERNAME;
+const MAILTRAP_PASSWORD = process.env.MAILTRAP_PASSWORD;
+
+if (!MAILTRAP_HOST || !MAILTRAP_PORT || !MAILTRAP_USERNAME || !MAILTRAP_PASSWORD) {
+  throw new Error("Mailtrap environment variables are missing");
+}
+
 // Configure Nodemailer transporter for Mailtrap (testing)
 const transporter = nodemailer.createTransport({
-  host: process.env.MAILTRAP_HOST,
-  port: process.env.MAILTRAP_PORT,
+  host: MAILTRAP_HOST,
+  port: MAILTRAP_PORT,
   auth: {
-    user: process.env.MAILTRAP_USERNAME,
-    pass: process.env.MAILTRAP_PASSWORD,
+    user: MAILTRAP_USERNAME,
+    pass: MAILTRAP_PASSWORD,
   },
 });
 
-const sendEmail = async (options) => {
+const sendEmail = async (options: SendEmailOptions): Promise<void> => {
   // Configure Mailgen
   const emailGenerator = new Mailgen({
     theme: "default",
     product: {
-      name: "Project Camp",
-      link: "https://projectcamp.com",
+      name: "FlowMind AI",
+      link: "https://flowmindai.com",
     },
   });
 
@@ -41,17 +58,18 @@ const sendEmail = async (options) => {
     console.log("Email sent successfully");
   } catch (error) {
     console.error("Error while sending email:", error);
+    throw error;
   }
 };
 
 // Generate email content for email verification
-const emailVerificationContent = (userName, verificationURL) => {
-  const content = {
+const emailVerificationContent = (userName: string, verificationURL: string): Mailgen.Content => {
+  const content: Mailgen.Content = {
     body: {
       name: userName,
       intro: "Welcome to our App! we are excited to have you on board",
       action: {
-        instruction: "To verify your email please click on the following button",
+        instructions: "To verify your email please click on the following button",
         button: {
           color: "#22BC66",
           text: "Verify your Email",
@@ -65,13 +83,13 @@ const emailVerificationContent = (userName, verificationURL) => {
 };
 
 // Generate email content for password reset
-const passwordResetContent = (userName, resetURL) => {
-  const content = {
+const passwordResetContent = (userName: string, resetURL: string): Mailgen.Content => {
+  const content: Mailgen.Content = {
     body: {
       name: userName,
       intro: "We got a request to reset the password of your account",
       action: {
-        instruction: "To reset your password click on the following button",
+        instructions: "To reset your password click on the following button",
         button: {
           color: "#D29A28",
           text: "Reset your Password",

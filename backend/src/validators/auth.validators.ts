@@ -1,4 +1,5 @@
 import { body } from "express-validator";
+import type { ValidationChain } from "express-validator";
 
 export const AUTH_RULES = {
   password: {
@@ -22,7 +23,7 @@ export const AUTH_RULES = {
   },
 };
 
-const emailValidation = (field = "email", label = "Email") =>
+const emailValidation = (field = "email", label = "Email"): ValidationChain =>
   body(field)
     .trim()
     .notEmpty()
@@ -31,7 +32,7 @@ const emailValidation = (field = "email", label = "Email") =>
     .isEmail()
     .withMessage(`${label} is invalid`);
 
-const fullNameValidation = (field = "fullName", label = "Full name") =>
+const fullNameValidation = (field = "fullName", label = "Full name"): ValidationChain =>
   body(field)
     .trim()
     .notEmpty()
@@ -45,7 +46,7 @@ const fullNameValidation = (field = "fullName", label = "Full name") =>
       `${label} must be between ${AUTH_RULES.fullName.minLength} and ${AUTH_RULES.fullName.maxLength} characters`,
     );
 
-const userNameValidation = (field = "userName", label = "Username") =>
+const userNameValidation = (field = "userName", label = "Username"): ValidationChain =>
   body(field)
     .trim()
     .notEmpty()
@@ -59,7 +60,7 @@ const userNameValidation = (field = "userName", label = "Username") =>
       `${label} must be between ${AUTH_RULES.userName.minLength} and ${AUTH_RULES.userName.maxLength} characters`,
     );
 
-const strongPasswordValidation = (field = "password", label = "Password") =>
+const strongPasswordValidation = (field = "password", label = "Password"): ValidationChain =>
   body(field)
     .trim()
     .notEmpty()
@@ -88,7 +89,7 @@ const strongPasswordValidation = (field = "password", label = "Password") =>
     .matches(AUTH_RULES.passwordRegex.noWhitespace)
     .withMessage(`${label} must not contain spaces`);
 
-const requiredPasswordValidation = (field = "password", label = "Password") =>
+const requiredPasswordValidation = (field = "password", label = "Password"): ValidationChain =>
   body(field).trim().notEmpty().withMessage(`${label} is mandatory`);
 
 const userAuthenticationValidator = () => [emailValidation("email"), requiredPasswordValidation("password")];

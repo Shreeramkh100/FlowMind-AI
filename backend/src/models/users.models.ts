@@ -5,7 +5,7 @@ import crypto from "crypto";
 import { HashRound, BufferVal } from "../utils/constants.js";
 
 // User document interface
-interface User {
+export interface User {
   avatar: {
     url: string;
     localPath: string;

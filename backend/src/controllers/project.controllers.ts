@@ -9,6 +9,11 @@ import User from "../models/users.models.js";
 
 const listAllProjects = asyncHandler(async (req, res) => {
   const user = req.user;
+
+  if (!user) {
+    throw new ApiError(401, "Unauthorized access");
+  }
+
   const data = await ProjectMember.aggregate([
     // Step 1: Find all projects the current user is a member of
     {
@@ -73,6 +78,10 @@ const createProject = asyncHandler(async (req, res) => {
   const { name, description } = req.body;
   const user = req.user;
 
+  if (!user) {
+    throw new ApiError(401, "Unauthorized access");
+  }
+
   //Create Project
   const project = await Project.create({
     name: name,
@@ -93,6 +102,14 @@ const createProject = asyncHandler(async (req, res) => {
 const getProject = asyncHandler(async (req, res) => {
   const { projectId } = req.params;
   const user = req.user;
+
+  if (!user) {
+    throw new ApiError(401, "Unauthorized access");
+  }
+
+  if (typeof projectId !== "string") {
+    throw new ApiError(400, "Invalid project ID");
+  }
 
   const data = await ProjectMember.aggregate([
     {
@@ -175,8 +192,16 @@ const getProjectMembers = asyncHandler(async (req, res) => {
   const { projectId } = req.params;
   const user = req.user;
 
+  if (!user) {
+    throw new ApiError(401, "Unauthorized access");
+  }
+
+  if (typeof projectId !== "string") {
+    throw new ApiError(400, "Invalid project ID");
+  }
+
   const membership = await ProjectMember.exists({
-    project: projectId,
+    project: new mongoose.Types.ObjectId(projectId),
     user: user._id,
   });
 
@@ -216,6 +241,10 @@ const addProjectMember = asyncHandler(async (req, res) => {
   const { projectId } = req.params;
   const { email, role } = req.body;
 
+  if (typeof projectId !== "string") {
+    throw new ApiError(400, "Invalid project ID");
+  }
+
   const projectObjectId = new mongoose.Types.ObjectId(projectId);
 
   const newMemberUserInfo = await User.findOne({ email: email });
@@ -247,9 +276,13 @@ const updateMemberRole = asyncHandler(async (req, res) => {
   const { projectId, userId } = req.params;
   const { newRole } = req.body;
 
+  if (typeof projectId !== "string" || typeof userId !== "string") {
+    throw new ApiError(400, "Invalid project ID or member ID");
+  }
+
   const member = await ProjectMember.findOne({
-    user: userId,
-    project: projectId,
+    user: new mongoose.Types.ObjectId(userId),
+    project: new mongoose.Types.ObjectId(projectId),
   });
 
   if (!member) {
@@ -265,9 +298,13 @@ const updateMemberRole = asyncHandler(async (req, res) => {
 const deleteMemberRole = asyncHandler(async (req, res) => {
   const { projectId, userId } = req.params;
 
+  if (typeof projectId !== "string" || typeof userId !== "string") {
+    throw new ApiError(400, "Invalid project ID or member ID");
+  }
+
   const member = await ProjectMember.findOneAndDelete({
-    user: userId,
-    project: projectId,
+    user: new mongoose.Types.ObjectId(userId),
+    project: new mongoose.Types.ObjectId(projectId),
   });
 
   if (!member) {

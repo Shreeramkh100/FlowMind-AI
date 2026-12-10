@@ -1,5 +1,5 @@
 {
-  "name": "project-camp-project",
+  "name": "flow-mind-project",
   "version": "1.0.0",
   "description": "FlowMind AI Backend is a RESTful API service designed to support collaborative project management. The system enables teams to organize projects, manage tasks with subtasks, maintain project notes, and handle user authentication with role-based access control.",
   "keywords": [
@@ -10,22 +10,23 @@
     "Management",
     "Express"
   ],
-  "homepage": "https://github.com/Shreeramkh100/Project-Camp-Project#readme",
+  "homepage": "https://github.com/Shreeramkh100/FlowMind-AI#readme",
   "bugs": {
-    "url": "https://github.com/Shreeramkh100/Project-Camp-Project/issues"
+    "url": "https://github.com/Shreeramkh100/FlowMind-AI/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Shreeramkh100/Project-Camp-Project.git"
+    "url": "git+https://github.com/Shreeramkh100/FlowMind-AI.git"
   },
   "license": "ISC",
   "author": "Shreeram Haridas",
   "type": "module",
-  "main": "index.js",
+  "main": "dist/index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "node --watch --env-file=.env src/index.js",
-    "start": "node src/index.js"
+    "dev": "node --watch --env-file=.env --import=tsx src/index.ts",
+    "start": "node --env-file=.env dist/index.js",
+    "build": "tsc"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -38,5 +39,16 @@
     "mailgen": "^2.0.36",
     "mongoose": "^9.10.0",
     "nodemailer": "^10.0.10"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/mailgen": "^2.0.7",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   }
 }

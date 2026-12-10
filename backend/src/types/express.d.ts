@@ -1,4 +1,5 @@
 import type { Types } from "mongoose";
+import type { UserRole } from "../utils/constants.js";
 
 declare global {
   namespace Express {
@@ -9,6 +10,7 @@ declare global {
         email: string;
       };
       accessToken?: string;
+      projectRole?: UserRole;
     }
   }
 }

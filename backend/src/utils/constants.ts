@@ -1,17 +1,20 @@
 export const HashRound = 10;
 export const BufferVal = 20;
 
-export const fromEmailId = "projectcamp@gmail.com";
+export const fromEmailId = "flowmindai@gmail.com";
 
 export const UserRolesEnum = {
   ADMIN: "admin",
   PROJECT_ADMIN: "project_admin",
   MEMBER: "member",
-};
+} as const;
 
-const ADMIN_ROLES = [UserRolesEnum.ADMIN, UserRolesEnum.PROJECT_ADMIN];
+// Derive UserRole type from UserRolesEnum
+export type UserRole = (typeof UserRolesEnum)[keyof typeof UserRolesEnum];
 
-const ALL_PROJECT_ROLES = [...ADMIN_ROLES, UserRolesEnum.MEMBER];
+const ADMIN_ROLES: UserRole[] = [UserRolesEnum.ADMIN, UserRolesEnum.PROJECT_ADMIN];
+
+const ALL_PROJECT_ROLES: UserRole[] = [...ADMIN_ROLES, UserRolesEnum.MEMBER];
 
 export const RoleBasedMapping = {
   // Project
@@ -41,12 +44,15 @@ export const RoleBasedMapping = {
   DELETE_NOTES: ADMIN_ROLES,
 };
 
-export const AvailableUserRoles = Object.values(UserRolesEnum);
+export const AvailableUserRoles: UserRole[] = Object.values(UserRolesEnum);
 
 export const TaskStatusEnum = {
   TODO: "todo",
   IN_PROGRESS: "in_progress",
   DONE: "done",
-};
+} as const;
 
-export const AvailableTaskStatuses = Object.values(TaskStatusEnum);
+// Derive TaskStatus type
+export type TaskStatus = (typeof TaskStatusEnum)[keyof typeof TaskStatusEnum];
+
+export const AvailableTaskStatuses: TaskStatus[] = Object.values(TaskStatusEnum);

@@ -1,7 +1,28 @@
-import { Schema, model } from "mongoose";
-import { TaskStatusEnum, AvailableTaskStatuses } from "../utils/constants.js";
+import { Schema, model, Types } from "mongoose";
+import { TaskStatusEnum, AvailableTaskStatuses, type TaskStatus } from "../utils/constants.js";
 
-const taskSchema = new Schema(
+// Define attachment structure
+interface TaskAttachment {
+  url?: string;
+  mimeType?: string;
+  size?: number;
+}
+
+// Define Task document structure
+interface Task {
+  project: Types.ObjectId;
+  name: string;
+  description: string;
+  status: TaskStatus;
+  createdBy: Types.ObjectId;
+  assignedBy: Types.ObjectId;
+  assignedTo: Types.ObjectId;
+  attachment: TaskAttachment[];
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const taskSchema = new Schema<Task>(
   {
     project: {
       type: Schema.Types.ObjectId,
@@ -62,6 +83,6 @@ const taskSchema = new Schema(
 // Enforce uniqueness for the specified field combination
 taskSchema.index({ project: 1, name: 1 }, { unique: true });
 
-const Task = model("Task", taskSchema);
+const Task = model<Task>("Task", taskSchema);
 
 export default Task;

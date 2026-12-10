@@ -1,10 +1,17 @@
-import { Schema, model } from "mongoose";
+import { Schema, model, Types } from "mongoose";
 
-const projectSchema = new Schema(
+interface Project {
+  name: string;
+  description: string;
+  createdBy: Types.ObjectId;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const projectSchema = new Schema<Project>(
   {
     name: {
       type: String,
-      unique: true,
       required: true,
       trim: true,
     },
@@ -25,6 +32,6 @@ const projectSchema = new Schema(
 // Enforce uniqueness for the specified field combination
 projectSchema.index({ name: 1, createdBy: 1 }, { unique: true });
 
-const Project = model("Project", projectSchema);
+const Project = model<Project>("Project", projectSchema);
 
 export default Project;

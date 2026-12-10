@@ -1,7 +1,15 @@
-import { Schema, model } from "mongoose";
-import { AvailableUserRoles, UserRolesEnum } from "../utils/constants.js";
+import { Schema, model, Types } from "mongoose";
+import { AvailableUserRoles, UserRolesEnum, type UserRole } from "../utils/constants.js";
 
-const projectMemberSchema = new Schema(
+interface ProjectMember {
+  user: Types.ObjectId;
+  project: Types.ObjectId;
+  role: UserRole;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const projectMemberSchema = new Schema<ProjectMember>(
   {
     user: {
       type: Schema.Types.ObjectId,
@@ -26,6 +34,6 @@ const projectMemberSchema = new Schema(
 // Enforce uniqueness for the specified field combination
 projectMemberSchema.index({ user: 1, project: 1 }, { unique: true });
 
-const ProjectMember = model("ProjectMember", projectMemberSchema);
+const ProjectMember = model<ProjectMember>("ProjectMember", projectMemberSchema);
 
 export default ProjectMember;

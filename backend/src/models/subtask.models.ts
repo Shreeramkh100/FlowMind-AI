@@ -1,7 +1,18 @@
-import { Schema, model } from "mongoose";
-import { TaskStatusEnum, AvailableTaskStatuses } from "../utils/constants.js";
+import { Schema, model, Types } from "mongoose";
+import { TaskStatusEnum, AvailableTaskStatuses, type TaskStatus } from "../utils/constants.js";
 
-const subTaskSchema = new Schema(
+interface Subtask {
+  task: Types.ObjectId;
+  name: string;
+  description: string;
+  status: TaskStatus;
+  createdBy: Types.ObjectId;
+  assignedTo: Types.ObjectId;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const subTaskSchema = new Schema<Subtask>(
   {
     task: {
       type: Schema.Types.ObjectId,
@@ -41,6 +52,6 @@ const subTaskSchema = new Schema(
 // Enforce uniqueness for the specified field combination
 subTaskSchema.index({ task: 1, name: 1 }, { unique: true });
 
-const Subtask = model("Subtask", subTaskSchema);
+const Subtask = model<Subtask>("Subtask", subTaskSchema);
 
 export default Subtask;

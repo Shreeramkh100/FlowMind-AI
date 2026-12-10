@@ -1,6 +1,14 @@
-import { Schema, model } from "mongoose";
+import { Schema, model, Types } from "mongoose";
 
-const noteSchema = new Schema(
+interface Note {
+  project: Types.ObjectId;
+  createdBy: Types.ObjectId;
+  content: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const noteSchema = new Schema<Note>(
   {
     project: {
       type: Schema.Types.ObjectId,
@@ -20,6 +28,6 @@ const noteSchema = new Schema(
   { timestamps: true },
 );
 
-const Note = model("Note", noteSchema);
+const Note = model<Note>("Note", noteSchema);
 
 export default Note;

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import healthCheck from "../controllers/healthCheck.controllers.js";
+import healthCheck from "./healthCheck.controllers.js";
 
 const healthCheckRouter = Router();
 

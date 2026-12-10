@@ -2,13 +2,13 @@ import crypto from "crypto";
 import jwt, { type JwtPayload } from "jsonwebtoken";
 import type { CookieOptions } from "express";
 import type { Types } from "mongoose";
-import User from "../models/users.models.js";
-import { authResetPasswordRoute, authVerifyEmailRoute } from "../utils/apiEndpoints.js";
-import ApiError from "../utils/apiError.js";
-import ApiResponse from "../utils/apiResponse.js";
-import asyncHandler from "../utils/asyncHandler.js";
-import { emailVerificationContent, passwordResetContent, sendEmail } from "../utils/sendEmail.js";
-import { redis } from "../config/redisConnection.js";
+import User from "../../models/users.models.js";
+import { authResetPasswordRoute, authVerifyEmailRoute } from "../../utils/apiEndpoints.js";
+import ApiError from "../../utils/apiError.js";
+import ApiResponse from "../../utils/apiResponse.js";
+import asyncHandler from "../../utils/asyncHandler.js";
+import { emailVerificationContent, passwordResetContent, sendEmail } from "../../utils/sendEmail.js";
+import { redis } from "../../config/redisConnection.js";
 
 const cookieOptions: CookieOptions = {
   httpOnly: true,

@@ -21,9 +21,9 @@ app.use(
 );
 
 //Import routes
-import healthCheckRouter from "./routes/healthCheck.routes.js";
-import authRouter from "./routes/auth.routes.js";
-import projectRouter from "./routes/project.routes.js";
+import healthCheckRouter from "./modules/healthCheck/healthCheck.routes.js";
+import authRouter from "./modules/auth/auth.routes.js";
+import projectRouter from "./modules/project/project.routes.js";
 import { healthCheckRoute, authRoute, projectRoute } from "./utils/apiEndpoints.js";
 
 //Helathcheck route

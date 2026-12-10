@@ -10,18 +10,18 @@ import {
   changePassword,
   requestResetPassword,
   resetPassword,
-} from "../controllers/auth.controllers.js";
+} from "./auth.controllers.js";
 
 //Validators
-import validate from "../middlewares/validator.middlewares.js";
+import validate from "../../middlewares/validator.middlewares.js";
 import {
   userRegistrationValidator,
   userAuthenticationValidator,
   changePasswordValidator,
   requestResetPasswordValidator,
   resetPasswordValidator,
-} from "../validators/auth.validators.js";
-import verifyJWT from "../middlewares/auth.middlewares.js";
+} from "./auth.validators.js";
+import verifyJWT from "../../middlewares/auth.middlewares.js";
 
 const authRouter = Router();
 

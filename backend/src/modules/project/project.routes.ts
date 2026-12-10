@@ -9,22 +9,22 @@ import {
   addProjectMember,
   updateMemberRole,
   deleteMemberRole,
-} from "../controllers/project.controllers.js";
-import verifyJWT from "../middlewares/auth.middlewares.js";
+} from "./project.controllers.js";
+import verifyJWT from "../../middlewares/auth.middlewares.js";
 
 //Validators
-import validate from "../middlewares/validator.middlewares.js";
+import validate from "../../middlewares/validator.middlewares.js";
 import {
   createProjectValidator,
   projectIdValidator,
   addProjectMemberValidator,
   updateProjectMemberValidator,
   deleteProjectMemberValidator,
-} from "../validators/project.validators.js";
+} from "./project.validators.js";
 
 //RBAC Implementation
-import validateUserRole from "../middlewares/roleBasedAccces.middlewares.js";
-import { RoleBasedMapping } from "../utils/constants.js";
+import validateUserRole from "../../middlewares/roleBasedAccces.middlewares.js";
+import { RoleBasedMapping } from "../../utils/constants.js";
 
 const projectRouter = Router();
 

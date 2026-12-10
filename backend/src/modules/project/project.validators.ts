@@ -1,5 +1,5 @@
 import { body, param } from "express-validator";
-import { AvailableUserRoles } from "../utils/constants.js";
+import { AvailableUserRoles } from "../../utils/constants.js";
 
 const createProjectValidator = () => {
   return [

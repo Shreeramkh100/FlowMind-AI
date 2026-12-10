@@ -2,7 +2,7 @@ import crypto from "crypto";
 import asyncHandler from "../utils/asyncHandler.js";
 import User from "../models/users.models.js";
 import ApiError from "../utils/apiError.js";
-import jwt from "jsonwebtoken";
+import jwt, { type JwtPayload } from "jsonwebtoken";
 import { redis } from "../config/redisConnection.js";
 
 const verifyJWT = asyncHandler(async (req, res, next) => {
@@ -13,11 +13,17 @@ const verifyJWT = asyncHandler(async (req, res, next) => {
     throw new ApiError(401, "Access token is missing");
   }
 
-  let decodedToken;
+  const accessTokenSecret = process.env.ACCESS_TOKEN_SECRET;
+
+  if (!accessTokenSecret) {
+    throw new ApiError(500, "Access token configuration is missing");
+  }
+
+  let decodedToken: JwtPayload & { _id: string };
 
   // Verify token signature and expiry
   try {
-    decodedToken = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
+    decodedToken = jwt.verify(token, accessTokenSecret) as JwtPayload & { _id: string };
   } catch (error) {
     throw new ApiError(401, "Invalid or expired access token");
   }

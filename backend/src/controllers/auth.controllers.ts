@@ -1,5 +1,7 @@
 import crypto from "crypto";
-import jwt from "jsonwebtoken";
+import jwt, { type JwtPayload } from "jsonwebtoken";
+import type { CookieOptions } from "express";
+import type { Types } from "mongoose";
 import User from "../models/users.models.js";
 import { authResetPasswordRoute, authVerifyEmailRoute } from "../utils/apiEndpoints.js";
 import ApiError from "../utils/apiError.js";
@@ -8,24 +10,24 @@ import asyncHandler from "../utils/asyncHandler.js";
 import { emailVerificationContent, passwordResetContent, sendEmail } from "../utils/sendEmail.js";
 import { redis } from "../config/redisConnection.js";
 
-const cookieOptions = {
+const cookieOptions: CookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
   sameSite: "lax",
 };
 
-const accessTokenCookieOptions = {
+const accessTokenCookieOptions: CookieOptions = {
   ...cookieOptions,
   maxAge: Number(process.env.ACCESS_TOKEN_EXPIRY_COOKIES),
 };
 
-const refreshTokenCookieOptions = {
+const refreshTokenCookieOptions: CookieOptions = {
   ...cookieOptions,
   maxAge: Number(process.env.REFRESH_TOKEN_EXPIRY_COOKIES),
 };
 
 // Generate authentication tokens and persist the refresh token.
-const generateAccessandRefreshTokens = async (id) => {
+const generateAccessandRefreshTokens = async (id: Types.ObjectId) => {
   const user = await User.findById(id);
 
   if (!user) {
@@ -117,12 +119,21 @@ const loginUser = asyncHandler(async (req, res) => {
 });
 
 const logoutUser = asyncHandler(async (req, res) => {
+  // Ensure authentication middleware has populated these properties
+  if (!req.user || !req.accessToken) {
+    throw new ApiError(401, "Unauthorized access");
+  }
   // Get the authenticated user's ID and accessToken from the verifyJWT middleware
   const userId = req.user._id;
   const accessToken = req.accessToken;
 
   // Decode access token to get expiry for Redis TTL
   const decodedAccessToken = jwt.decode(accessToken);
+
+  if (!decodedAccessToken || typeof decodedAccessToken === "string" || typeof decodedAccessToken.exp !== "number") {
+    throw new ApiError(401, "Invalid access token");
+  }
+
   const remainingSeconds = decodedAccessToken.exp - Math.floor(Date.now() / 1000);
 
   // Blacklist access token in Redis until expiry
@@ -145,6 +156,9 @@ const logoutUser = asyncHandler(async (req, res) => {
 });
 
 const getCurrentUser = asyncHandler(async (req, res) => {
+  if (!req.user) {
+    throw new ApiError(401, "Unauthorized access");
+  }
   const user = req.user;
   return res.status(200).json(new ApiResponse(200, "User details retrieved successfully", { user }));
 });
@@ -156,12 +170,17 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
   if (!token) {
     throw new ApiError(401, "Refresh token is required");
   }
+  const refreshTokenSecret = process.env.REFRESH_TOKEN_SECRET;
 
-  let decodedToken;
+  if (!refreshTokenSecret) {
+    throw new ApiError(500, "Refresh token configuration is missing");
+  }
+
+  let decodedToken: JwtPayload & { _id: string };
 
   try {
     // Verify token signature and expiry
-    decodedToken = jwt.verify(token, process.env.REFRESH_TOKEN_SECRET);
+    decodedToken = jwt.verify(token, refreshTokenSecret) as JwtPayload & { _id: string };
   } catch (error) {
     throw new ApiError(401, "Invalid or expired refresh token");
   }
@@ -195,7 +214,7 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
 const verifyEmail = asyncHandler(async (req, res) => {
   const { verificationToken } = req.params;
 
-  if (!verificationToken) {
+  if (typeof verificationToken !== "string" || !verificationToken) {
     throw new ApiError(400, "Email verification token missing");
   }
 
@@ -238,6 +257,10 @@ const verifyEmail = asyncHandler(async (req, res) => {
 });
 
 const resendVerifyEmail = asyncHandler(async (req, res) => {
+  if (!req.user) {
+    throw new ApiError(401, "Unauthorized access");
+  }
+
   const user = await User.findById(req.user._id);
 
   if (!user) {
@@ -271,6 +294,10 @@ const resendVerifyEmail = asyncHandler(async (req, res) => {
 });
 
 const changePassword = asyncHandler(async (req, res) => {
+  if (!req.user) {
+    throw new ApiError(401, "Unauthorized access");
+  }
+
   const userData = req.user;
   const { password, newPassword } = req.body;
 
@@ -344,7 +371,7 @@ const resetPassword = asyncHandler(async (req, res) => {
   const { newPassword } = req.body;
   const { resetToken } = req.params;
 
-  if (!resetToken) {
+  if (typeof resetToken !== "string" || !resetToken) {
     throw new ApiError(400, "Password reset token is missing");
   }
 

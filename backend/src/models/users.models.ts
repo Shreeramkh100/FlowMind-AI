@@ -15,9 +15,9 @@ export interface User {
   fullName: string;
   password: string;
   isEmailVerified: boolean;
-  refreshToken?: string;
-  forgotPasswordToken?: string;
-  forgotPasswordExpiry?: Date;
+  refreshToken?: string | null;
+  forgotPasswordToken?: string | null;
+  forgotPasswordExpiry?: Date | null;
   emailVerificationToken?: string;
   emailVerificationExpiry?: Date;
   createdAt: Date;
@@ -28,7 +28,7 @@ export interface User {
 interface TemporaryToken {
   unhashedToken: string;
   hashedToken: string;
-  tokenExpiry: number;
+  tokenExpiry: Date;
 }
 
 // Instance methods
@@ -165,7 +165,7 @@ userSchema.methods.generateRefreshToken = function (): string {
 userSchema.methods.generateTemporaryToken = function (): TemporaryToken {
   const unhashedToken = crypto.randomBytes(BufferVal).toString("hex");
   const hashedToken = crypto.createHash("sha256").update(unhashedToken).digest("hex");
-  const tokenExpiry = Date.now() + 20 * 60 * 1000; //20 minutes
+  const tokenExpiry = new Date(Date.now() + 20 * 60 * 1000); //20 minutes
   return { unhashedToken, hashedToken, tokenExpiry };
 };
 

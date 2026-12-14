@@ -1,10 +1,22 @@
 {
+  "name": "flowmind-ai",
   "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend",
+    "shared"
+  ],
   "devDependencies": {
-    "prettier": "^3.10.1"
+    "@types/node": "^24",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3"
   },
   "scripts": {
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "build:shared": "npm run build -w @flowmind/shared",
+    "build:backend": "npm run build:shared && npm run build -w backend",
+    "build:frontend": "npm run build:shared && npm run build -w frontend"
   }
 }

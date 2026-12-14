@@ -12,31 +12,33 @@ import {
   resetPassword,
 } from "./auth.controllers.js";
 
+//Middlewares
+import verifyJWT from "../../middlewares/auth.middlewares.js";
+
 //Validators
 import validate from "../../middlewares/validator.middlewares.js";
 import {
-  userRegistrationValidator,
-  userAuthenticationValidator,
-  changePasswordValidator,
-  requestResetPasswordValidator,
-  resetPasswordValidator,
-} from "./auth.validators.js";
-import verifyJWT from "../../middlewares/auth.middlewares.js";
+  registrationSchema,
+  loginSchema,
+  forgetPasswordSchema,
+  resetPasswordAPISchema,
+  changePasswordSchema,
+} from "@flowmind/shared";
 
 const authRouter = Router();
 
 //Unsecure routes
-authRouter.route("/register").post(userRegistrationValidator(), validate, registerUser);
-authRouter.route("/login").post(userAuthenticationValidator(), validate, loginUser);
+authRouter.route("/register").post(validate(registrationSchema), registerUser);
+authRouter.route("/login").post(validate(loginSchema), loginUser);
 authRouter.route("/refresh-token").post(refreshAccessToken);
 authRouter.route("/verify-email/:verificationToken").get(verifyEmail);
-authRouter.route("/password/forgot-password").post(requestResetPasswordValidator(), validate, requestResetPassword);
-authRouter.route("/password/reset-password/:resetToken").post(resetPasswordValidator(), validate, resetPassword);
+authRouter.route("/password/forgot-password").post(validate(forgetPasswordSchema), requestResetPassword);
+authRouter.route("/password/reset-password/:resetToken").post(validate(resetPasswordAPISchema), resetPassword);
 
 //Secure Routes
 authRouter.route("/logout").post(verifyJWT, logoutUser);
 authRouter.route("/current-user").get(verifyJWT, getCurrentUser);
 authRouter.route("/resend-email-verification").post(verifyJWT, resendVerifyEmail);
-authRouter.route("/change-password").post(verifyJWT, changePasswordValidator(), validate, changePassword);
+authRouter.route("/password/change-password").post(verifyJWT, validate(changePasswordSchema), changePassword);
 
 export default authRouter;

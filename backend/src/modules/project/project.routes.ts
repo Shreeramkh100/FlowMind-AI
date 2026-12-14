@@ -10,66 +10,57 @@ import {
   updateMemberRole,
   deleteMemberRole,
 } from "./project.controllers.js";
+
+// Middlewares
 import verifyJWT from "../../middlewares/auth.middlewares.js";
 
 //Validators
 import validate from "../../middlewares/validator.middlewares.js";
 import {
-  createProjectValidator,
-  projectIdValidator,
-  addProjectMemberValidator,
-  updateProjectMemberValidator,
-  deleteProjectMemberValidator,
-} from "./project.validators.js";
+  createProjectSchema,
+  projectIdRequestSchema,
+  addProjectMemberRequestSchema,
+  updateProjectMemberRequestSchema,
+  deleteProjectMemberRequestSchema,
+} from "@flowmind/shared";
 
 //RBAC Implementation
 import validateUserRole from "../../middlewares/roleBasedAccces.middlewares.js";
-import { RoleBasedMapping } from "../../utils/constants.js";
+import { RoleBasedMapping } from "../../utils/constants/roleBasedMapping.js";
 
 const projectRouter = Router();
 
 projectRouter.route("").get(verifyJWT, listAllProjects);
 
-projectRouter.route("").post(verifyJWT, createProjectValidator(), validate, createProject);
+projectRouter.route("").post(verifyJWT, validate(createProjectSchema), createProject);
 
 projectRouter
   .route("/:projectId")
   .get(
     verifyJWT,
-    projectIdValidator(),
-    validate,
+    validate(projectIdRequestSchema),
     validateUserRole(RoleBasedMapping.VIEW_PROJECT, "Get project details"),
     getProject,
-  );
-
-projectRouter
-  .route("/:projectId")
+  )
   .put(
     verifyJWT,
-    projectIdValidator(),
-    validate,
+    validate(projectIdRequestSchema),
     validateUserRole(RoleBasedMapping.UPDATE_PROJECT, "Update project"),
     updateProject,
-  );
-
-projectRouter
-  .route("/:projectId")
+  )
   .delete(
     verifyJWT,
-    projectIdValidator(),
-    validate,
+    validate(projectIdRequestSchema),
     validateUserRole(RoleBasedMapping.DELETE_PROJECT, "Delete project"),
     deleteProject,
   );
 
-projectRouter.route("/:projectId/members").get(verifyJWT, projectIdValidator(), validate, getProjectMembers);
-
 projectRouter
   .route("/:projectId/members")
+  .get(verifyJWT, validate(projectIdRequestSchema), getProjectMembers)
   .post(
     verifyJWT,
-    addProjectMemberValidator(),
-    validate,
+    validate(addProjectMemberRequestSchema),
     validateUserRole(RoleBasedMapping.MANAGE_PROJECT_MEMBERS, "Add project member"),
     addProjectMember,
   );
@@ -78,18 +69,13 @@ projectRouter
   .route("/:projectId/members/:userId")
   .put(
     verifyJWT,
-    updateProjectMemberValidator(),
-    validate,
+    validate(updateProjectMemberRequestSchema),
     validateUserRole(RoleBasedMapping.MANAGE_PROJECT_MEMBERS, "Update member role"),
     updateMemberRole,
-  );
-
-projectRouter
-  .route("/:projectId/members/:userId")
+  )
   .delete(
     verifyJWT,
-    deleteProjectMemberValidator(),
-    validate,
+    validate(deleteProjectMemberRequestSchema),
     validateUserRole(RoleBasedMapping.MANAGE_PROJECT_MEMBERS, "Remove member"),
     deleteMemberRole,
   );

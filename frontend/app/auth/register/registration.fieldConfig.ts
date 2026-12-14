@@ -1,6 +1,6 @@
 import type { HTMLInputTypeAttribute } from "react";
 
-import type { RegistrationFormValues } from "./registration.validation";
+import type { RegistrationFormValues } from "@flowmind/shared";
 
 type RegistrationField = {
   id: keyof RegistrationFormValues;

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 import { useRouter } from "next/navigation";
 
+import { resetPasswordUISchema, type ResetPasswordFormValues } from "@flowmind/shared";
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
 import { Controller, useForm } from "react-hook-form";
@@ -13,10 +14,6 @@ import {
   resetPasswordFields,
 } from "@/app/auth/password/reset-password/[resetToken]/reset-password.fieldConfig";
 import { RESET_PASSWORD_CONTENT } from "@/app/auth/password/reset-password/[resetToken]/reset-password.message";
-import {
-  resetPasswordSchema,
-  type ResetPasswordFormValues,
-} from "@/app/auth/password/reset-password/[resetToken]/reset-password.validation";
 import PasswordInput from "@/components/custom/PasswordInput";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -36,7 +33,7 @@ export default function ResetPasswordForm({ resetToken }: ResetPasswordFormProps
   const [message, setMessage] = useState("");
 
   const form = useForm<ResetPasswordFormValues>({
-    resolver: zodResolver(resetPasswordSchema),
+    resolver: zodResolver(resetPasswordUISchema),
     defaultValues: resetPasswordDefaultValues,
   });
 

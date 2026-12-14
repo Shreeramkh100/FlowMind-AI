@@ -2,13 +2,13 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
+import { loginSchema, type LoginFormValues } from "@flowmind/shared";
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 import { loginDefaultValues, loginFields } from "@/app/auth/login/login.fieldConfig";
-import { loginSchema, type LoginFormValues } from "@/app/auth/login/login.validation";
 import PasswordInput from "@/components/custom/PasswordInput";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";

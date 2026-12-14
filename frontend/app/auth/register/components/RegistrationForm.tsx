@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 
+import { registrationSchema, type RegistrationFormValues } from "@flowmind/shared";
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
 import { Controller, useForm } from "react-hook-form";
@@ -16,7 +17,6 @@ import { ERROR_MESSAGES } from "@/utils/constants/errorMessages";
 import { type APIResponse } from "@/utils/types/auth.types";
 
 import { registrationDefaultValues, registrationFields } from "../registration.fieldConfig";
-import { registrationSchema, type RegistrationFormValues } from "../registration.validation";
 
 export default function RegistrationForm() {
   const router = useRouter();

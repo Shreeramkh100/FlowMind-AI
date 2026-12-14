@@ -1,4 +1,4 @@
-import type { ResetPasswordFormValues } from "@/app/auth/password/reset-password/[resetToken]/reset-password.validation";
+import type { ResetPasswordFormValues } from "@flowmind/shared";
 
 type ResetPasswordFieldConfig = {
   id: keyof ResetPasswordFormValues;

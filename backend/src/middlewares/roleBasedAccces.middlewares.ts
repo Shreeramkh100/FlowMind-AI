@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 import asyncHandler from "../utils/asyncHandler.js";
 import ProjectMember from "../models/projectMember.models.js";
 import ApiError from "../utils/apiError.js";
-import { type UserRole } from "../utils/constants.js";
+import { type UserRole } from "@flowmind/shared";
 
 const validateUserRole = (roles: UserRole[] = [], message = "perform this action") =>
   asyncHandler(async (req, res, next) => {

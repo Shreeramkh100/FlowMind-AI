@@ -2,7 +2,7 @@ import { Schema, model, type Model } from "mongoose";
 import bcrypt from "bcrypt";
 import jwt, { type SignOptions } from "jsonwebtoken";
 import crypto from "crypto";
-import { HashRound, BufferVal } from "../utils/constants.js";
+import { HashRound, BufferVal } from "../utils/constants/constants.js";
 
 // User document interface
 export interface User {

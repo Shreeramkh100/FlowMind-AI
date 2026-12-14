@@ -3,7 +3,7 @@ import jwt, { type JwtPayload } from "jsonwebtoken";
 import type { CookieOptions } from "express";
 import type { Types } from "mongoose";
 import User from "../../models/users.models.js";
-import { authResetPasswordRoute, authVerifyEmailRoute } from "../../utils/apiEndpoints.js";
+import { authResetPasswordRoute, authVerifyEmailRoute } from "../../utils/constants/apiEndpoints.js";
 import ApiError from "../../utils/apiError.js";
 import ApiResponse from "../../utils/apiResponse.js";
 import asyncHandler from "../../utils/asyncHandler.js";
@@ -324,7 +324,7 @@ const changePassword = asyncHandler(async (req, res) => {
 
   // Update the password;
   user.password = newPassword;
-  await user.save({ validateBeforeSave: false });
+  await user.save();
 
   // Rotate authentication tokens after the password change
   const { accessToken, refreshToken } = await generateAccessandRefreshTokens(user._id);

@@ -4,7 +4,7 @@ import Project from "../../models/project.models.js";
 import asyncHandler from "../../utils/asyncHandler.js";
 import ApiResponse from "../../utils/apiResponse.js";
 import ApiError from "../../utils/apiError.js";
-import { UserRolesEnum } from "../../utils/constants.js";
+import { UserRolesEnum } from "@flowmind/shared";
 import User from "../../models/users.models.js";
 
 const listAllProjects = asyncHandler(async (req, res) => {

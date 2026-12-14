@@ -1,5 +1,5 @@
 import { Schema, model, Types } from "mongoose";
-import { TaskStatusEnum, AvailableTaskStatuses, type TaskStatus } from "../utils/constants.js";
+import { TaskStatusEnum, AvailableTaskStatuses, type TaskStatus } from "@flowmind/shared";
 
 interface Subtask {
   task: Types.ObjectId;

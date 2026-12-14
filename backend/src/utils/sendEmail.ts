@@ -1,6 +1,6 @@
 import Mailgen from "mailgen"; //Generate Email
 import nodemailer from "nodemailer"; //Send Email
-import { fromEmailId } from "./constants.js";
+import { fromEmailId } from "./constants/constants.js";
 
 // Define email options
 interface SendEmailOptions {

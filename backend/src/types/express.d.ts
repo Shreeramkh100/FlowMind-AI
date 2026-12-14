@@ -1,5 +1,5 @@
 import type { Types } from "mongoose";
-import type { UserRole } from "../utils/constants.js";
+import type { UserRole } from "@flowmind/shared";
 
 declare global {
   namespace Express {

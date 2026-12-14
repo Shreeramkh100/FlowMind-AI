@@ -1,5 +1,5 @@
 import { Schema, model, Types } from "mongoose";
-import { AvailableUserRoles, UserRolesEnum, type UserRole } from "../utils/constants.js";
+import { AvailableUserRoles, UserRolesEnum, type UserRole } from "@flowmind/shared";
 
 interface ProjectMember {
   user: Types.ObjectId;

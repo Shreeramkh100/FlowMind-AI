@@ -1,16 +1,4 @@
-export const HashRound = 10;
-export const BufferVal = 20;
-
-export const fromEmailId = "flowmindai@gmail.com";
-
-export const UserRolesEnum = {
-  ADMIN: "admin",
-  PROJECT_ADMIN: "project_admin",
-  MEMBER: "member",
-} as const;
-
-// Derive UserRole type from UserRolesEnum
-export type UserRole = (typeof UserRolesEnum)[keyof typeof UserRolesEnum];
+import { UserRolesEnum, type UserRole } from "@flowmind/shared";
 
 const ADMIN_ROLES: UserRole[] = [UserRolesEnum.ADMIN, UserRolesEnum.PROJECT_ADMIN];
 
@@ -43,16 +31,3 @@ export const RoleBasedMapping = {
   UPDATE_NOTES: ALL_PROJECT_ROLES,
   DELETE_NOTES: ADMIN_ROLES,
 };
-
-export const AvailableUserRoles: UserRole[] = Object.values(UserRolesEnum);
-
-export const TaskStatusEnum = {
-  TODO: "todo",
-  IN_PROGRESS: "in_progress",
-  DONE: "done",
-} as const;
-
-// Derive TaskStatus type
-export type TaskStatus = (typeof TaskStatusEnum)[keyof typeof TaskStatusEnum];
-
-export const AvailableTaskStatuses: TaskStatus[] = Object.values(TaskStatusEnum);

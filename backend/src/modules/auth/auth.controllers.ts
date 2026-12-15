@@ -276,15 +276,13 @@ const resendVerifyEmail = asyncHandler(async (req, res) => {
     return res.status(200).json(new ApiResponse(200, "Email is already verified"));
   }
 
-  // Generate a new verification token and expiry
-  const { unhashedToken, hashedToken, tokenExpiry } = await user.generateTemporaryToken();
+  // Generate new email verification token
+  const { unhashedToken, hashedToken, tokenExpiry } = user.generateTemporaryToken();
 
-  user.emailVerificationToken = hashedToken;
-  user.emailVerificationExpiry = tokenExpiry;
+  // Store hashed token in Redis with TTL
+  await redis.set(`email:verification:${hashedToken}`, user._id.toString(), "EX", tokenExpiry);
 
-  await user.save({ validateBeforeSave: false });
-
-  //Send verification link
+  // Send verification email
   await sendEmail({
     toEmailId: user.email,
     subject: "Verify your email for Registration",

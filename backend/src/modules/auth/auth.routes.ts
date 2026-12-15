@@ -20,8 +20,9 @@ import validate from "../../middlewares/validator.middlewares.js";
 import {
   registrationSchema,
   loginSchema,
+  verifyEmailRequestSchema,
   forgetPasswordSchema,
-  resetPasswordAPISchema,
+  resetPasswordRequestSchema,
   changePasswordSchema,
 } from "@flowmind/shared";
 
@@ -31,9 +32,9 @@ const authRouter = Router();
 authRouter.route("/register").post(validate(registrationSchema), registerUser);
 authRouter.route("/login").post(validate(loginSchema), loginUser);
 authRouter.route("/refresh-token").post(refreshAccessToken);
-authRouter.route("/verify-email/:verificationToken").get(verifyEmail);
+authRouter.route("/verify-email/:verificationToken").get(validate(verifyEmailRequestSchema), verifyEmail);
 authRouter.route("/password/forgot-password").post(validate(forgetPasswordSchema), requestResetPassword);
-authRouter.route("/password/reset-password/:resetToken").post(validate(resetPasswordAPISchema), resetPassword);
+authRouter.route("/password/reset-password/:resetToken").post(validate(resetPasswordRequestSchema), resetPassword);
 
 //Secure Routes
 authRouter.route("/logout").post(verifyJWT, logoutUser);

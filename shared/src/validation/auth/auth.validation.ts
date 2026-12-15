@@ -76,3 +76,5 @@ export const fullNameSchema = z
     AUTH_RULES.fullName.maxLength,
     `Full name must be between ${AUTH_RULES.fullName.minLength} and ${AUTH_RULES.fullName.maxLength} characters`,
   );
+
+export const tokenSchema = z.string().regex(/^[a-f\d]{40}$/i, "Invalid or malformed token");

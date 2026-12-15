@@ -2,15 +2,19 @@
 export * from "./constant/userRoles.constant.js";
 export * from "./constant/taskStatus.constant.js";
 
-// Auth Validation
+// Auth
+//Common Validation
 export * from "./validation/auth/common/registration.validation.js";
 export * from "./validation/auth/common/login.validation.js";
 export * from "./validation/auth/common/forget-password.validation.js";
 export * from "./validation/auth/common/reset-password.validation.js";
 export * from "./validation/auth/common/change-password.validation.js";
 
-//Project
+//Request Validation
+export * from "./validation/auth/request/verify-email-request.validation.js";
+export * from "./validation/auth/request/reset-password-request.validation.js";
 
+//Project
 //Common Validation
 export * from "./validation/project/common/create-project.validation.js";
 export * from "./validation/project/common/add-project-member.validation.js";

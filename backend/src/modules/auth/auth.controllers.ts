@@ -44,17 +44,18 @@ const generateAccessandRefreshTokens = async (id: Types.ObjectId) => {
 };
 
 const registerUser = asyncHandler(async (req, res) => {
-  const { userName, email, fullName, password } = req.body;
+  const { userName, email, fullName, password } = res.locals.validated.body;
 
+  // Check whether the username or email already exists
   const existingUser = await User.findOne({
     $or: [{ userName }, { email }],
   });
 
   if (existingUser) {
-    throw new ApiError(409, "Username or email already exists");
+    throw new ApiError(409, "User with this username or email already exists");
   }
 
-  //User created and saved (password hashed by pre-hook)
+  // Create user (password hashed by pre-save hook)
   const user = await User.create({
     userName: userName,
     email: email,
@@ -62,14 +63,13 @@ const registerUser = asyncHandler(async (req, res) => {
     password: password,
   });
 
-  const { unhashedToken, hashedToken, tokenExpiry } = await user.generateTemporaryToken();
+  // Generate email verification token
+  const { unhashedToken, hashedToken, tokenExpiry } = user.generateTemporaryToken();
 
-  user.emailVerificationToken = hashedToken;
-  user.emailVerificationExpiry = tokenExpiry;
+  // Store hashed token in Redis with TTL
+  await redis.set(`email:verification:${hashedToken}`, user._id.toString(), "EX", tokenExpiry);
 
-  await user.save({ validateBeforeSave: false });
-
-  //Send Verification link
+  // Send verification email
   await sendEmail({
     toEmailId: user.email,
     subject: "Verify your email for Registration",

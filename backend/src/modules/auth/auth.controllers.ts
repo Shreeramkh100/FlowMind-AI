@@ -170,6 +170,7 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
   if (!token) {
     throw new ApiError(401, "Refresh token is required");
   }
+
   const refreshTokenSecret = process.env.REFRESH_TOKEN_SECRET;
 
   if (!refreshTokenSecret) {
@@ -375,7 +376,7 @@ const resetPassword = asyncHandler(async (req, res) => {
     throw new ApiError(400, "Password reset token is missing");
   }
 
-  // Hash the incoming token to match the Redis key
+  // Hash token to match the Redis key
   const hashedToken = crypto.createHash("sha256").update(resetToken).digest("hex");
 
   // Retrieve and delete the user ID from Redis atomically
@@ -401,7 +402,7 @@ const resetPassword = asyncHandler(async (req, res) => {
 
   // Update the user's password
   user.password = password;
-  await user.save({ validateBeforeSave: false });
+  await user.save();
 
   // Generate fresh authentication tokens after a successful password reset
   const { refreshToken, accessToken } = await generateAccessandRefreshTokens(user._id);

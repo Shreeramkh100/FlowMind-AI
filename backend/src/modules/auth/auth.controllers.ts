@@ -348,15 +348,13 @@ const requestResetPassword = asyncHandler(async (req, res) => {
     return res.status(200).json(new ApiResponse(200, "If an account exists, a password reset link will be sent"));
   }
 
-  // Generate a temporary token, its hash for database storage, and its expiry time
-  const { unhashedToken, hashedToken, tokenExpiry } = await user.generateTemporaryToken();
+  // Generate a temporary password reset token
+  const { unhashedToken, hashedToken, tokenExpiry } = user.generateTemporaryToken();
 
-  // Store only the hashed token and expiry
-  user.forgotPasswordToken = hashedToken;
-  user.forgotPasswordExpiry = tokenExpiry;
-  await user.save({ validateBeforeSave: false });
+  // Store hashed token in Redis with TTL
+  await redis.set(`password:reset:${hashedToken}`, user._id.toString(), "EX", tokenExpiry);
 
-  //Send Password reset link
+  // Send password reset link
   await sendEmail({
     toEmailId: user.email,
     subject: "Reset your Password",
@@ -370,39 +368,39 @@ const requestResetPassword = asyncHandler(async (req, res) => {
 });
 
 const resetPassword = asyncHandler(async (req, res) => {
-  const { newPassword } = req.body;
+  const { password } = req.body;
   const { resetToken } = req.params;
 
   if (typeof resetToken !== "string" || !resetToken) {
     throw new ApiError(400, "Password reset token is missing");
   }
 
-  // Hash the token from the URL to compare it with the hash stored in the database
-  const unhashedToken = resetToken;
-  const hashedToken = crypto.createHash("sha256").update(unhashedToken).digest("hex");
+  // Hash the incoming token to match the Redis key
+  const hashedToken = crypto.createHash("sha256").update(resetToken).digest("hex");
 
-  //Accept only a matching reset token that has not expired
-  const user = await User.findOne({
-    forgotPasswordToken: hashedToken,
-    forgotPasswordExpiry: { $gt: Date.now() },
-  }).select("+password");
+  // Retrieve and delete the user ID from Redis atomically
+  const userId = await redis.getdel(`password:reset:${hashedToken}`);
 
-  if (!user) {
+  if (!userId) {
     throw new ApiError(400, "Invalid or expired password reset token");
   }
 
+  // Find user and include password for comparison
+  const user = await User.findById(userId).select("+password");
+
+  if (!user) {
+    throw new ApiError(404, "User not found");
+  }
+
   // Prevent the user from reusing their existing password
-  const isExistingandNewPasswordSame = await user.isPasswordCorrect(newPassword);
+  const isExistingandNewPasswordSame = await user.isPasswordCorrect(password);
 
   if (isExistingandNewPasswordSame) {
     throw new ApiError(400, "New password must differ from the current password");
   }
 
-  // Set the new password and invalidate the reset token to prevent reuse
-  user.password = newPassword;
-  user.forgotPasswordExpiry = null;
-  user.forgotPasswordToken = null;
-
+  // Update the user's password
+  user.password = password;
   await user.save({ validateBeforeSave: false });
 
   // Generate fresh authentication tokens after a successful password reset

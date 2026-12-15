@@ -44,7 +44,7 @@ const generateAccessandRefreshTokens = async (id: Types.ObjectId) => {
 };
 
 const registerUser = asyncHandler(async (req, res) => {
-  const { userName, email, fullName, password } = res.locals.validated.body;
+  const { userName, email, fullName, password } = req.body;
 
   // Check whether the username or email already exists
   const existingUser = await User.findOne({
@@ -218,16 +218,32 @@ const verifyEmail = asyncHandler(async (req, res) => {
     throw new ApiError(400, "Email verification token missing");
   }
 
-  const unhashedToken = verificationToken;
+  // Hash token to match the Redis key
+  const generatedHashedToken = crypto.createHash("sha256").update(verificationToken).digest("hex");
 
-  // Hash the incoming token to match the stored hash
-  const generatedHashedToken = crypto.createHash("sha256").update(unhashedToken).digest("hex");
+  // Retrieve user ID from Redis
+  const userId = await redis.get(`email:verification:${generatedHashedToken}`);
 
-  // Atomically find and verify the user with a matching, unexpired token
+  if (!userId) {
+    throw new ApiError(400, "Invalid or expired email verification token");
+  }
+
+  // Check whether the user exists
+  const existingUser = await User.findById(userId);
+
+  if (!existingUser) {
+    throw new ApiError(404, "User not found");
+  }
+
+  // Check whether the email is already verified
+  if (existingUser.isEmailVerified) {
+    return res.status(200).json(new ApiResponse(200, "Email is already verified"));
+  }
+
+  // Atomically verify the email
   const user = await User.findOneAndUpdate(
     {
-      emailVerificationToken: generatedHashedToken,
-      emailVerificationExpiry: { $gt: Date.now() },
+      _id: userId,
       isEmailVerified: false,
     },
     {
@@ -235,25 +251,13 @@ const verifyEmail = asyncHandler(async (req, res) => {
         isEmailVerified: true,
       },
     },
-    { new: true },
   );
 
-  // Check if the email was already verified
-  const alreadyVerified =
-    !user &&
-    (await User.exists({
-      emailVerificationToken: generatedHashedToken,
-      emailVerificationExpiry: { $gt: Date.now() },
-      isEmailVerified: true,
-    }));
-
-  if (!user && !alreadyVerified) {
-    throw new ApiError(400, "Invalid or expired email verification token");
+  if (!user) {
+    throw new ApiError(409, "Email verification is already being processed");
   }
 
-  const message = user ? "Email verified successfully" : "Email is already verified";
-
-  return res.status(200).json(new ApiResponse(200, message));
+  return res.status(200).json(new ApiResponse(200, "Email verified successfully"));
 });
 
 const resendVerifyEmail = asyncHandler(async (req, res) => {

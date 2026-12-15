@@ -1,4 +1,6 @@
 import type { RequestHandler } from "express";
+import type { ParamsDictionary } from "express-serve-static-core";
+import type { ParsedQs } from "qs";
 import type { ZodType } from "zod";
 import ApiError from "../utils/apiError.js";
 
@@ -18,13 +20,6 @@ const validate = (schema: ValidationConfig): RequestHandler => {
   const schemas: RequestSchemas = isRequestSchemas(schema) ? schema : { body: schema };
 
   return (req, res, next) => {
-    const requestData = {
-      body: req.body,
-      params: req.params,
-      query: req.query,
-    };
-
-    const validated: RequestSchemas = {};
     const errors: Record<string, string>[] = [];
 
     for (const target of ["body", "params", "query"] as const) {
@@ -32,14 +27,26 @@ const validate = (schema: ValidationConfig): RequestHandler => {
 
       if (!targetSchema) continue;
 
-      const result = targetSchema.safeParse(requestData[target]);
+      const result = targetSchema.safeParse(req[target]);
 
       if (result.success) {
-        Object.assign(validated, { [target]: result.data });
+        switch (target) {
+          case "body":
+            req.body = result.data;
+            break;
+
+          case "params":
+            req.params = result.data as ParamsDictionary;
+            break;
+
+          case "query":
+            req.query = result.data as ParsedQs;
+            break;
+        }
       } else {
         errors.push(
           ...result.error.issues.map((issue) => ({
-            [issue.path.length > 0 ? `${target}.${issue.path.join(".")}` : target]: issue.message,
+            [issue.path.length ? issue.path.join(".") : target]: issue.message,
           })),
         );
       }
@@ -48,8 +55,6 @@ const validate = (schema: ValidationConfig): RequestHandler => {
     if (errors.length > 0) {
       throw new ApiError(400, "Data is Invalid", errors);
     }
-
-    res.locals.validated = validated;
 
     return next();
   };

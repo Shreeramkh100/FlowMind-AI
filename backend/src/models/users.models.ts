@@ -16,10 +16,6 @@ export interface User {
   password: string;
   isEmailVerified: boolean;
   refreshToken?: string | null;
-  forgotPasswordToken?: string | null;
-  forgotPasswordExpiry?: Date | null;
-  emailVerificationToken?: string;
-  emailVerificationExpiry?: Date;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -28,7 +24,7 @@ export interface User {
 interface TemporaryToken {
   unhashedToken: string;
   hashedToken: string;
-  tokenExpiry: Date;
+  tokenExpiry: number;
 }
 
 // Instance methods
@@ -87,18 +83,6 @@ const userSchema = new Schema<User, UserModel, UserMethods>(
     //JWT Tokens
     refreshToken: {
       type: String,
-    },
-    forgotPasswordToken: {
-      type: String,
-    },
-    forgotPasswordExpiry: {
-      type: Date,
-    },
-    emailVerificationToken: {
-      type: String,
-    },
-    emailVerificationExpiry: {
-      type: Date,
     },
   },
   { timestamps: true },
@@ -165,7 +149,7 @@ userSchema.methods.generateRefreshToken = function (): string {
 userSchema.methods.generateTemporaryToken = function (): TemporaryToken {
   const unhashedToken = crypto.randomBytes(BufferVal).toString("hex");
   const hashedToken = crypto.createHash("sha256").update(unhashedToken).digest("hex");
-  const tokenExpiry = new Date(Date.now() + 20 * 60 * 1000); //20 minutes
+  const tokenExpiry = 20 * 60; //20 minutes
   return { unhashedToken, hashedToken, tokenExpiry };
 };
 

@@ -1,3 +1,10 @@
+import {
+  RegistrationFormValues,
+  LoginFormValues,
+  ForgetPasswordFormValues,
+  ResetPasswordFormValues,
+} from "@flowmind/shared";
+
 import api from "@/services/api/axios";
 
 import {
@@ -8,30 +15,24 @@ import {
   authVerifyEmailRoute,
 } from "../../utils/constants/apiEndPoints";
 
-import type {
-  APIResponse,
-  RegisterPayload,
-  LoginPayload,
-  ForgotPasswordPayload,
-  ResetPasswordPayload,
-} from "@/utils/types/auth.types";
+import type { APIResponse } from "@/utils/types/auth.types";
 
-export const registerUser = async (payload: RegisterPayload): Promise<APIResponse> => {
+export const registerUser = async (payload: RegistrationFormValues): Promise<APIResponse> => {
   const { data } = await api.post<APIResponse>(authRegisterRoute, payload);
   return data;
 };
 
-export const loginUser = async (payload: LoginPayload): Promise<APIResponse> => {
+export const loginUser = async (payload: LoginFormValues): Promise<APIResponse> => {
   const { data } = await api.post<APIResponse>(authLoginRoute, payload);
   return data;
 };
 
-export const forgotPassword = async (payload: ForgotPasswordPayload): Promise<APIResponse> => {
+export const forgotPassword = async (payload: ForgetPasswordFormValues): Promise<APIResponse> => {
   const { data } = await api.post<APIResponse>(authForgotPasswordRoute, payload);
   return data;
 };
 
-export const resetPassword = async (resetToken: string, payload: ResetPasswordPayload): Promise<APIResponse> => {
+export const resetPassword = async (resetToken: string, payload: ResetPasswordFormValues): Promise<APIResponse> => {
   const { data } = await api.post<APIResponse>(`${authResetPasswordRoute}${encodeURIComponent(resetToken)}`, payload);
 
   return data;

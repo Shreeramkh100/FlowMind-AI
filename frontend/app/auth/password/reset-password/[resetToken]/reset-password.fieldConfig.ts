@@ -1,7 +1,7 @@
-import type { ResetPasswordFormValues } from "@flowmind/shared";
+import type { ResetPasswordUIFormValues } from "@flowmind/shared";
 
 type ResetPasswordFieldConfig = {
-  id: keyof ResetPasswordFormValues;
+  id: keyof ResetPasswordUIFormValues;
   title: string;
   placeholder: string;
   autoComplete: string;
@@ -22,7 +22,7 @@ export const resetPasswordFields: ResetPasswordFieldConfig[] = [
   },
 ];
 
-export const resetPasswordDefaultValues: ResetPasswordFormValues = {
+export const resetPasswordDefaultValues: ResetPasswordUIFormValues = {
   password: "",
   confirmPassword: "",
 };

@@ -16,4 +16,6 @@ export const resetPasswordUISchema = resetPasswordAPISchema
     path: ["confirmPassword"],
   });
 
-export type ResetPasswordFormValues = z.infer<typeof resetPasswordUISchema>;
+export type ResetPasswordFormValues = z.infer<typeof resetPasswordAPISchema>;
+
+export type ResetPasswordUIFormValues = z.infer<typeof resetPasswordUISchema>;

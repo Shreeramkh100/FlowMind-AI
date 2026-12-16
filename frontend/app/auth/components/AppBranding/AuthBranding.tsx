@@ -1,4 +1,4 @@
-import { BrainCircuit } from "lucide-react";
+import Image from "next/image";
 
 import BrandingPreview from "@/app/auth/components/AppBranding/BrandingPreview";
 
@@ -8,10 +8,28 @@ export default function AuthBranding() {
       <div className="min-w-0 space-y-8">
         {/* Brand identity */}
         <div className="space-y-2">
-          <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground">
-            <BrainCircuit className="h-7 w-7 text-primary" />
-            FlowMind <span className="text-primary">AI</span>
-          </h2>
+          <div className="flex items-center gap-2">
+            {/* Light mode logo */}
+            <Image
+              src="/logo/logo-light.png"
+              alt="FlowMind AI"
+              width={32}
+              height={32}
+              className="size-8 object-contain dark:hidden"
+            />
+            {/* Dark mode logo */}
+            <Image
+              src="/logo/logo-dark.png"
+              alt="FlowMind AI"
+              width={32}
+              height={32}
+              className="hidden size-8 object-contain dark:block"
+            />
+
+            <h2 className="text-2xl font-bold tracking-tight text-foreground">
+              FlowMind <span className="text-primary">AI</span>
+            </h2>
+          </div>
 
           <p className="text-sm text-muted-foreground">Intelligent Project Management</p>
         </div>

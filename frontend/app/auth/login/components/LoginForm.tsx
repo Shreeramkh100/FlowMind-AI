@@ -30,7 +30,7 @@ export default function LoginForm() {
     try {
       const response = await loginUser(data);
       toast.success(response.message);
-      router.replace("/projects");
+      setTimeout(() => router.push("/project"), 2500);
     } catch (error) {
       const message = axios.isAxiosError<APIResponse>(error) ? error.response?.data?.message : undefined;
       toast.error(message ?? ERROR_MESSAGES.LOGIN);

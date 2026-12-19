@@ -13,6 +13,7 @@ import validateUserRole from "../../middlewares/roleBasedAccces.middlewares.js";
 import { RoleBasedMapping } from "../../utils/constants/roleBasedMapping.js";
 
 import projectMemberRouter from "./member/member.routes.js";
+import taskRouter from "./task/task.routes.js";
 
 const projectRouter = Router();
 
@@ -43,5 +44,8 @@ projectRouter
 
 // Project member routes
 projectRouter.use("/:projectId/members", projectMemberRouter);
+
+// Project member routes
+projectRouter.use("/:projectId/tasks", taskRouter);
 
 export default projectRouter;

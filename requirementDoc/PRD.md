@@ -76,7 +76,7 @@ Project Camp Backend is a RESTful API service designed to support collaborative 
 
 #### 4.1 API Endpoints Structure
 
-**Authentication Routes** (`/api/v1/auth/`)
+##### 4.1.1 Authentication Routes (`/api/v1/auth/`)
 
 - `POST /register` - User registration
 - `POST /login` - User authentication
@@ -89,30 +89,39 @@ Project Camp Backend is a RESTful API service designed to support collaborative 
 - `POST /reset-password/:resetToken` - Reset forgotten password
 - `POST /resend-email-verification` - Resend verification email (secured)
 
-**Project Routes** (`/api/v1/projects/`)
+##### 4.1.2 Project Routes (`/api/v1/projects/`)
 
 - `GET /` - List user projects (secured)
 - `POST /` - Create project (secured)
 - `GET /:projectId` - Get project details (secured, role-based)
 - `PUT /:projectId` - Update project (secured, Admin/Project Admin)
 - `DELETE /:projectId` - Delete project (secured, Admin/Project Admin)
-- `GET /:projectId/members` - List project members (secured)
-- `POST /:projectId/members` - Add project member (secured, Admin/Project Admin)
-- `PUT /:projectId/members/:userId` - Update member role (secured, Admin/Project Admin)
-- `DELETE /:projectId/members/:userId` - Remove member (secured, Admin/Project Admin)
 
-**Task Routes** (`/api/v1/tasks/`)
+###### 4.1.2.1 Project Members Routes (`/api/v1/projects/:projectId/members`)
 
-- `GET /:projectId` - List project tasks (secured, role-based)
-- `POST /:projectId` - Create task (secured, Admin/Project Admin)
-- `GET /:projectId/t/:taskId` - Get task details (secured, role-based)
-- `PUT /:projectId/t/:taskId` - Update task (secured, Admin/Project Admin)
-- `DELETE /:projectId/t/:taskId` - Delete task (secured, Admin/Project Admin)
-- `POST /:projectId/t/:taskId/subtasks` - Create subtask (secured, role-based)
-- `PUT /:projectId/st/:subTaskId` - Update subtask (secured, role-based)
-- `DELETE /:projectId/st/:subTaskId` - Delete subtask (secured, role-based)
+- `GET /` - List project members (secured)
+- `POST /` - Add project member (secured, Admin/Project Admin)
+- `PUT /:userId` - Update member role (secured, Admin/Project Admin)
+- `DELETE /:userId` - Remove project member (secured, Admin/Project Admin)
 
-**Note Routes** (`/api/v1/notes/`)
+###### 4.1.2.2 Project Task Routes
+
+**Task Management** (`/api/v1/projects/:projectId/tasks`)
+
+- `GET /` - List project tasks (secured, role-based)
+- `POST /` - Create task (secured, Admin/Project Admin)
+- `GET /:taskId` - Get task details (secured, role-based)
+- `PUT /:taskId` - Update task (secured, Admin/Project Admin)
+- `DELETE /:taskId` - Delete task (secured, Admin/Project Admin)
+
+**Subtask Management** (`/api/v1/projects/:projectId/tasks/:taskId/subtasks`)
+
+- `GET /` - List all subtasks associated with a task (secured, role-based)
+- `POST /` - Create subtask (secured, role-based)
+- `PUT /:subTaskId` - Update subtask (secured, role-based)
+- `DELETE /:subTaskId` - Delete subtask (secured, role-based)
+
+##### 4.1.3 Note Routes (`/api/v1/notes/`)
 
 - `GET /:projectId` - List project notes (secured, role-based)
 - `POST /:projectId` - Create note (secured, role-based)
@@ -120,31 +129,31 @@ Project Camp Backend is a RESTful API service designed to support collaborative 
 - `PUT /:projectId/n/:noteId` - Update note (secured, role-based)
 - `DELETE /:projectId/n/:noteId` - Delete note (secured, Admin/Project Admin)
 
-**Health Check** (`/api/v1/healthcheck/`)
+##### 4.1.4 Health Check Routes (`/api/v1/healthcheck/`)
 
 - `GET /` - System health status
 
 #### 4.2 Permission Matrix
 
-| Feature / Action       | ADMIN | PROJECT_ADMIN | MEMBER |
-| View Project           | ✓     | ✓            | ✓      |
-| Update Project         | ✓     | ✓            | ✗      |
-| Delete Project         | ✓     | ✓            | ✗      |
-| Manage Project Members | ✓     | ✓            | ✗      |
-| Create Tasks           | ✓     | ✓            | ✗      |
-| View Tasks             | ✓     | ✓            | ✓      |
-| Update Task Details    | ✓     | ✓            | ✗      |
-| Delete Tasks           | ✓     | ✓            | ✗      |
-| Update Task Status     | ✓     | ✓            | ✓      |
-| Create Subtasks        | ✓     | ✓            | ✓      |
-| View Subtasks          | ✓     | ✓            | ✓      |
-| Update Subtasks        | ✓     | ✓            | ✓      |
-| Delete Subtasks        | ✓     | ✓            | ✓      |
-| Update Subtask Status  | ✓     | ✓            | ✓      |
-| Create Notes           | ✓     | ✓            | ✓      |
-| View Notes             | ✓     | ✓            | ✓      |
-| Update Notes           | ✓     | ✓            | ✓      |
-| Delete Notes           | ✓     | ✓            | ✗      | 
+| Feature / Action | ADMIN | PROJECT_ADMIN | MEMBER |
+| View Project | ✓ | ✓ | ✓ |
+| Update Project | ✓ | ✓ | ✗ |
+| Delete Project | ✓ | ✓ | ✗ |
+| Manage Project Members | ✓ | ✓ | ✗ |
+| Create Tasks | ✓ | ✓ | ✗ |
+| View Tasks | ✓ | ✓ | ✓ |
+| Update Task Details | ✓ | ✓ | ✗ |
+| Delete Tasks | ✓ | ✓ | ✗ |
+| Update Task Status | ✓ | ✓ | ✓ |
+| Create Subtasks | ✓ | ✓ | ✓ |
+| View Subtasks | ✓ | ✓ | ✓ |
+| Update Subtasks | ✓ | ✓ | ✓ |
+| Delete Subtasks | ✓ | ✓ | ✓ |
+| Update Subtask Status | ✓ | ✓ | ✓ |
+| Create Notes | ✓ | ✓ | ✓ |
+| View Notes | ✓ | ✓ | ✓ |
+| Update Notes | ✓ | ✓ | ✓ |
+| Delete Notes | ✓ | ✓ | ✗ |
 
 Any authenticated user can create a project. The creator is automatically assigned `PROJECT_ADMIN` for the newly created project. Project creation is not controlled by the project-level permission mapping. The `ADMIN` role may also create projects.
 

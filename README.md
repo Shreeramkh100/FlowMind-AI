@@ -19,6 +19,15 @@ Turn ideas into actionable tasks, keep everyone aligned, and bring clarity to yo
 
 ---
 
+## 🤖 Planned: AI-Powered Daily To-Do Planning
+
+- **Personalized Daily Plans** — AI-generated to-do lists based on tasks and subtasks assigned across multiple projects.
+- **Smart Prioritization** — Recommend what to work on next based on deadlines, priorities, and dependencies.
+- **Daily Progress Updates** — Track completed work, ongoing tasks, and blockers through daily check-ins.
+- **Adaptive Planning** — Use progress updates to generate the next day's personalized action plan.
+
+---
+
 ## 🛠️ Tech Stack
 
 | Layer    | Technology          |

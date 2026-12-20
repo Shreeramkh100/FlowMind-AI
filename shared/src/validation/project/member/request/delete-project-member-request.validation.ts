@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { projectIdSchema, userIdSchema } from "../project.validation.js";
+import { projectIdSchema, userIdSchema } from "../../project.validation.js";
 
 const deleteProjectMemberParamsSchema = z.object({
   projectId: projectIdSchema,

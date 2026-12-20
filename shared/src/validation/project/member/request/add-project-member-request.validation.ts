@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { projectIdSchema } from "../project.validation.js";
+import { projectIdSchema } from "../../project.validation.js";
 import { addProjectMemberSchema } from "../common/add-project-member.validation.js";
 
 const addProjectMemberParamsSchema = z.object({

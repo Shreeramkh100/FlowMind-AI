@@ -1,6 +1,7 @@
 import { z } from "zod";
 import mongoose from "mongoose";
 import { PROJECT_RULES } from "./project.config.js";
+
 const { project, task, subtask } = PROJECT_RULES;
 
 // Reusable project validation components

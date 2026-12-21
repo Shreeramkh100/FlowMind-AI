@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { projectIdSchema } from "../../project.validation.js";
 
-const getAllTasksParamsSchema = z.object({
+const getAllTasksParamsSchema = z.strictObject({
   projectId: projectIdSchema,
 });
 

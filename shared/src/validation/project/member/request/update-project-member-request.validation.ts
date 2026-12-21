@@ -2,7 +2,7 @@ import { z } from "zod";
 import { projectIdSchema, userIdSchema } from "../../project.validation.js";
 import { updateProjectMemberSchema } from "../body/update-project-member.validation.js";
 
-const updateProjectMemberParamsSchema = z.object({
+const updateProjectMemberParamsSchema = z.strictObject({
   projectId: projectIdSchema,
   userId: userIdSchema,
 });

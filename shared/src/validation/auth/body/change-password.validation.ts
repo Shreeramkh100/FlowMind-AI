@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { requiredPasswordSchema, strongPasswordSchema } from "../auth.validation.js";
 
-export const changePasswordSchema = z.object({
+export const changePasswordSchema = z.strictObject({
   password: requiredPasswordSchema,
   newPassword: strongPasswordSchema,
 });

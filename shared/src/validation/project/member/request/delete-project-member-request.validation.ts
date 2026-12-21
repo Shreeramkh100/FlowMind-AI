@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { projectIdSchema, userIdSchema } from "../../project.validation.js";
 
-const deleteProjectMemberParamsSchema = z.object({
+const deleteProjectMemberParamsSchema = z.strictObject({
   projectId: projectIdSchema,
   userId: userIdSchema,
 });

@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { emailSchema } from "../auth.validation.js";
 
-export const forgetPasswordSchema = z.object({
+export const forgetPasswordSchema = z.strictObject({
   email: emailSchema,
 });
 

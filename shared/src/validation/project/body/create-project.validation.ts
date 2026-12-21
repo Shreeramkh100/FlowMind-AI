@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { projectNameSchema, projectDescriptionSchema } from "../project.validation.js";
 
-export const createProjectSchema = z.object({
+export const createProjectSchema = z.strictObject({
   name: projectNameSchema,
   description: projectDescriptionSchema,
 });

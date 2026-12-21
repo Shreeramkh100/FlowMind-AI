@@ -7,4 +7,4 @@ export const createTaskSchema = z.strictObject({
   assignedTo: optionalUserIdSchema,
 });
 
-export type CreateTaskFormValues = z.input<typeof createTaskSchema>;
+export type CreateTaskFormValues = z.infer<typeof createTaskSchema>;

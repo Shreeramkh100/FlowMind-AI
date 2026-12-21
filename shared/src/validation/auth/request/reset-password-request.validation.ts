@@ -2,7 +2,7 @@ import { z } from "zod";
 import { resetPasswordAPISchema } from "../body/reset-password.validation.js";
 import { tokenSchema } from "../auth.validation.js";
 
-const resetPasswordParamsSchema = z.object({
+const resetPasswordParamsSchema = z.strictObject({
   resetToken: tokenSchema,
 });
 

@@ -37,4 +37,4 @@ export * from "./validation/project/task/body/create-task.validation.js";
 //Request Validation
 export * from "./validation/project/task/request/get-all-tasks-request.validation.js";
 export * from "./validation/project/task/request/create-task-request.validation.js";
-export * from "./validation/project/task/request/get-task-request.validation.js";
+export * from "./validation/project/task/request/get-and-delete-task-request.validation.js";

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { resetPasswordAPISchema } from "../common/reset-password.validation.js";
+import { resetPasswordAPISchema } from "../body/reset-password.validation.js";
 import { tokenSchema } from "../auth.validation.js";
 
 const resetPasswordParamsSchema = z.object({

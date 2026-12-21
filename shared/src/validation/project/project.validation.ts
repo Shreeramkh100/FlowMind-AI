@@ -1,5 +1,4 @@
 import { z } from "zod";
-import mongoose from "mongoose";
 import { PROJECT_RULES } from "./project.config.js";
 
 const { project, task, subtask } = PROJECT_RULES;
@@ -50,22 +49,12 @@ export const subtaskDescriptionSchema = z
   .max(subtask.description.maxLength, `Subtask description cannot exceed ${subtask.description.maxLength} characters`);
 
 // Reusable ID validators
-export const projectIdSchema = z
-  .string()
-  .regex(/^[a-f\d]{24}$/i, "Invalid project ID")
-  .transform((id) => new mongoose.Types.ObjectId(id));
+export const projectIdSchema = z.string().regex(/^[a-f\d]{24}$/i, "Invalid project ID");
 
-export const userIdSchema = z
-  .string()
-  .regex(/^[a-f\d]{24}$/i, "Invalid member ID")
-  .transform((id) => new mongoose.Types.ObjectId(id));
+export const userIdSchema = z.string().regex(/^[a-f\d]{24}$/i, "Invalid member ID");
 
-export const taskIdSchema = z
-  .string()
-  .regex(/^[a-f\d]{24}$/i, "Invalid task ID")
-  .transform((id) => new mongoose.Types.ObjectId(id));
+export const optionalUserIdSchema = userIdSchema.nullable().optional();
 
-export const subtaskIdSchema = z
-  .string()
-  .regex(/^[a-f\d]{24}$/i, "Invalid subtask ID")
-  .transform((id) => new mongoose.Types.ObjectId(id));
+export const taskIdSchema = z.string().regex(/^[a-f\d]{24}$/i, "Invalid task ID");
+
+export const subtaskIdSchema = z.string().regex(/^[a-f\d]{24}$/i, "Invalid subtask ID");

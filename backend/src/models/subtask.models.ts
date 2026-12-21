@@ -7,7 +7,8 @@ interface Subtask {
   description: string;
   status: TaskStatus;
   createdBy: Types.ObjectId;
-  assignedTo: Types.ObjectId;
+  assignedTo: Types.ObjectId | null;
+  assignedBy: Types.ObjectId | null;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -40,10 +41,15 @@ const subTaskSchema = new Schema<Subtask>(
       ref: "User",
       required: true,
     },
+    assignedBy: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
     assignedTo: {
       type: Schema.Types.ObjectId,
       ref: "User",
-      required: true,
+      default: null,
     },
   },
   { timestamps: true },

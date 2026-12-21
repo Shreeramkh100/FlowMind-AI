@@ -15,8 +15,8 @@ interface Task {
   description: string;
   status: TaskStatus;
   createdBy: Types.ObjectId;
-  assignedBy: Types.ObjectId;
-  assignedTo: Types.ObjectId;
+  assignedTo: Types.ObjectId | null;
+  assignedBy: Types.ObjectId | null;
   attachment: TaskAttachment[];
   createdAt: Date;
   updatedAt: Date;
@@ -53,12 +53,12 @@ const taskSchema = new Schema<Task>(
     assignedBy: {
       type: Schema.Types.ObjectId,
       ref: "User",
-      required: true,
+      default: null,
     },
     assignedTo: {
       type: Schema.Types.ObjectId,
       ref: "User",
-      required: true,
+      default: null,
     },
     attachment: {
       type: [

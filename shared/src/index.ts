@@ -21,7 +21,7 @@ export * from "./validation/project/body/create-project.validation.js";
 //Request Validation
 export * from "./validation/project/request/project-id-request.validation.js";
 
-//Project Member
+//Member
 //Common Validation
 export * from "./validation/project/member/body/add-project-member.validation.js";
 export * from "./validation/project/member/body/update-project-member.validation.js";
@@ -31,9 +31,10 @@ export * from "./validation/project/member/request/add-project-member-request.va
 export * from "./validation/project/member/request/update-project-member-request.validation.js";
 export * from "./validation/project/member/request/delete-project-member-request.validation.js";
 
-//Project Task
+//Task
 //Common Validation
 export * from "./validation/project/task/body/create-task.validation.js";
 //Request Validation
 export * from "./validation/project/task/request/get-all-tasks-request.validation.js";
 export * from "./validation/project/task/request/create-task-request.validation.js";
+export * from "./validation/project/task/request/get-task-request.validation.js";

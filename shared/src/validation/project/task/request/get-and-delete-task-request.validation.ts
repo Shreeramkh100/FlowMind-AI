@@ -1,11 +1,15 @@
 import { z } from "zod";
 import { projectIdSchema, taskIdSchema } from "../../project.validation.js";
 
-const getTaskParamsSchema = z.strictObject({
+const taskParamsSchema = z.strictObject({
   projectId: projectIdSchema,
   taskId: taskIdSchema,
 });
 
 export const getTaskRequestSchema = {
-  params: getTaskParamsSchema,
+  params: taskParamsSchema,
+};
+
+export const deleteTaskRequestSchema = {
+  params: taskParamsSchema,
 };

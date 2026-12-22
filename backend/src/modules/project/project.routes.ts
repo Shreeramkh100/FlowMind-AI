@@ -17,9 +17,7 @@ import taskRouter from "./task/task.routes.js";
 
 const projectRouter = Router();
 
-projectRouter.route("").get(verifyJWT, listAllProjects);
-
-projectRouter.route("").post(verifyJWT, validate(createProjectSchema), createProject);
+projectRouter.route("/").get(verifyJWT, listAllProjects).post(verifyJWT, validate(createProjectSchema), createProject);
 
 projectRouter
   .route("/:projectId")
@@ -45,7 +43,7 @@ projectRouter
 // Project member routes
 projectRouter.use("/:projectId/members", projectMemberRouter);
 
-// Project member routes
+// Project task routes
 projectRouter.use("/:projectId/tasks", taskRouter);
 
 export default projectRouter;

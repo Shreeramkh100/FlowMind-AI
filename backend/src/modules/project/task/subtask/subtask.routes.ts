@@ -3,6 +3,7 @@ import { createSubtask, getSubtask, updateSubtask, deleteSubtask } from "./subta
 
 // Middlewares
 import verifyJWT from "../../../../middlewares/auth.middlewares.js";
+import checkTaskExists from "../../../../middlewares/checkTaskExists.middleware.js";
 
 //Validators
 import validate from "../../../../middlewares/validator.middlewares.js";
@@ -25,6 +26,7 @@ subtaskRouter
     verifyJWT,
     validateUserRole(RoleBasedMapping.CREATE_SUBTASKS),
     validate(createSubTaskRequestSchema),
+    checkTaskExists,
     createSubtask,
   );
 
@@ -34,18 +36,21 @@ subtaskRouter
     verifyJWT,
     validateUserRole(RoleBasedMapping.VIEW_SUBTASKS, "Get Subtask"),
     validate(getSubTaskRequestSchema),
+    checkTaskExists,
     getSubtask,
   )
   .put(
     verifyJWT,
     validateUserRole(RoleBasedMapping.UPDATE_SUBTASKS, "Update Subtask"),
     validate(updateSubTaskRequestSchema),
+    checkTaskExists,
     updateSubtask,
   )
   .delete(
     verifyJWT,
     validateUserRole(RoleBasedMapping.DELETE_SUBTASKS, "Delete Subtask"),
     validate(deleteSubTaskRequestSchema),
+    checkTaskExists,
     deleteSubtask,
   );
 

@@ -25,20 +25,20 @@ projectRouter
   .route("/:projectId")
   .get(
     verifyJWT,
-    validate(projectIdRequestSchema),
     validateUserRole(RoleBasedMapping.VIEW_PROJECT, "Get project details"),
+    validate(projectIdRequestSchema),
     getProject,
   )
   .put(
     verifyJWT,
-    validate(projectIdRequestSchema),
     validateUserRole(RoleBasedMapping.UPDATE_PROJECT, "Update project"),
+    validate(projectIdRequestSchema),
     updateProject,
   )
   .delete(
     verifyJWT,
-    validate(projectIdRequestSchema),
     validateUserRole(RoleBasedMapping.DELETE_PROJECT, "Delete project"),
+    validate(projectIdRequestSchema),
     deleteProject,
   );
 

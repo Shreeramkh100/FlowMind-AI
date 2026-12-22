@@ -23,21 +23,28 @@ export * from "./validation/project/request/project-id-request.validation.js";
 
 //Member
 //Common Validation
-export * from "./validation/project/member/body/add-project-member.validation.js";
-export * from "./validation/project/member/body/update-project-member.validation.js";
+export * from "./validation/member/body/add-project-member.validation.js";
+export * from "./validation/member/body/update-project-member.validation.js";
 
 //Request Validation
-export * from "./validation/project/member/request/add-project-member-request.validation.js";
-export * from "./validation/project/member/request/update-project-member-request.validation.js";
-export * from "./validation/project/member/request/delete-project-member-request.validation.js";
+export * from "./validation/member/request/add-project-member-request.validation.js";
+export * from "./validation/member/request/update-project-member-request.validation.js";
+export * from "./validation/member/request/delete-project-member-request.validation.js";
 
 //Task
 //Common Validation
-export * from "./validation/project/task/body/create-task.validation.js";
-export * from "./validation/project/task/body/update-task.validation.js";
+export * from "./validation/task/body/create-task.validation.js";
+export * from "./validation/task/body/update-task.validation.js";
 
 //Request Validation
-export * from "./validation/project/task/request/get-all-tasks-request.validation.js";
-export * from "./validation/project/task/request/create-task-request.validation.js";
-export * from "./validation/project/task/request/get-and-delete-task-request.validation.js";
-export * from "./validation/project/task/request/update-task-request.validation.js";
+export * from "./validation/task/request/get-all-tasks-request.validation.js";
+export * from "./validation/task/request/create-task-request.validation.js";
+export * from "./validation/task/request/get-and-delete-task-request.validation.js";
+export * from "./validation/task/request/update-task-request.validation.js";
+
+//Subtask
+//Common Validation
+export * from "./validation/subtask/body/create-subtask.validation.js";
+
+//Request Validation
+export * from "./validation/subtask/request/create-subtask-request.validation.js";

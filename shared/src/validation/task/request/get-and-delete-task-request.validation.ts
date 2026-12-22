@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { projectIdSchema, taskIdSchema } from "../../project.validation.js";
+import { projectIdSchema, taskIdSchema } from "../../project/project.validation.js";
 
 const taskParamsSchema = z.strictObject({
   projectId: projectIdSchema,

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { taskNameSchema, taskDescriptionSchema, optionalUserIdSchema } from "../../project.validation.js";
+import { taskNameSchema, taskDescriptionSchema, optionalUserIdSchema } from "../../project/project.validation.js";
 
 export const createTaskSchema = z.strictObject({
   name: taskNameSchema,

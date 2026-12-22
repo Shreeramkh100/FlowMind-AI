@@ -34,7 +34,10 @@ export * from "./validation/project/member/request/delete-project-member-request
 //Task
 //Common Validation
 export * from "./validation/project/task/body/create-task.validation.js";
+export * from "./validation/project/task/body/update-task.validation.js";
+
 //Request Validation
 export * from "./validation/project/task/request/get-all-tasks-request.validation.js";
 export * from "./validation/project/task/request/create-task-request.validation.js";
 export * from "./validation/project/task/request/get-and-delete-task-request.validation.js";
+export * from "./validation/project/task/request/update-task-request.validation.js";

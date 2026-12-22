@@ -5,7 +5,7 @@ export const PROJECT_RULES = {
       maxLength: 30,
     },
     description: {
-      minLength: 10,
+      minLength: 5,
       maxLength: 500,
     },
   },
@@ -16,7 +16,7 @@ export const PROJECT_RULES = {
       maxLength: 30,
     },
     description: {
-      minLength: 10,
+      minLength: 5,
       maxLength: 500,
     },
   },
@@ -27,7 +27,7 @@ export const PROJECT_RULES = {
       maxLength: 30,
     },
     description: {
-      minLength: 10,
+      minLength: 5,
       maxLength: 500,
     },
   },

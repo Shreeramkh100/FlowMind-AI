@@ -10,3 +10,7 @@ export const registrationSchema = z.strictObject({
 });
 
 export type RegistrationFormValues = z.infer<typeof registrationSchema>;
+
+export const registrationBodySchema = {
+  body: registrationSchema,
+};

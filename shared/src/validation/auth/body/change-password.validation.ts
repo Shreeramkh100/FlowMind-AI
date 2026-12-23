@@ -8,3 +8,7 @@ export const changePasswordSchema = z.strictObject({
 });
 
 export type ChangePasswordFormValues = z.infer<typeof changePasswordSchema>;
+
+export const changePasswordBodySchema = {
+  body: changePasswordSchema,
+};

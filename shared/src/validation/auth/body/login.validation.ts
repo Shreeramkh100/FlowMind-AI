@@ -8,3 +8,7 @@ export const loginSchema = z.strictObject({
 });
 
 export type LoginFormValues = z.infer<typeof loginSchema>;
+
+export const loginBodySchema = {
+  body: loginSchema,
+};

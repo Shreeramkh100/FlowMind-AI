@@ -7,3 +7,7 @@ export const forgetPasswordSchema = z.strictObject({
 });
 
 export type ForgetPasswordFormValues = z.infer<typeof forgetPasswordSchema>;
+
+export const forgetPasswordBodySchema = {
+  body: forgetPasswordSchema,
+};

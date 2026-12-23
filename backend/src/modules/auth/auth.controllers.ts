@@ -1,7 +1,5 @@
 import crypto from "crypto";
 import jwt, { type JwtPayload } from "jsonwebtoken";
-import type { CookieOptions } from "express";
-import type { Types } from "mongoose";
 import User from "../../models/users.models.js";
 import { authResetPasswordRoute, authVerifyEmailRoute } from "../../utils/constants/apiEndpoints.js";
 import ApiError from "../../utils/apiError.js";
@@ -9,39 +7,12 @@ import ApiResponse from "../../utils/apiResponse.js";
 import asyncHandler from "../../utils/asyncHandler.js";
 import { emailVerificationContent, passwordResetContent, sendEmail } from "../../utils/sendEmail.js";
 import { redis } from "../../config/redisConnection.js";
-
-const cookieOptions: CookieOptions = {
-  httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: "lax",
-};
-
-const accessTokenCookieOptions: CookieOptions = {
-  ...cookieOptions,
-  maxAge: Number(process.env.ACCESS_TOKEN_EXPIRY_COOKIES),
-};
-
-const refreshTokenCookieOptions: CookieOptions = {
-  ...cookieOptions,
-  maxAge: Number(process.env.REFRESH_TOKEN_EXPIRY_COOKIES),
-};
-
-// Generate authentication tokens and persist the refresh token.
-const generateAccessandRefreshTokens = async (id: Types.ObjectId) => {
-  const user = await User.findById(id);
-
-  if (!user) {
-    throw new ApiError(404, "User not found to generate Access and Refresh Token");
-  }
-  const accessToken = user.generateAccessToken();
-  const refreshToken = user.generateRefreshToken();
-
-  // Store Refresh token in database
-  user.refreshToken = refreshToken;
-  await user.save({ validateBeforeSave: false });
-
-  return { accessToken, refreshToken };
-};
+import {
+  cookieOptions,
+  accessTokenCookieOptions,
+  refreshTokenCookieOptions,
+  generateAccessandRefreshTokens,
+} from "./auth.services.js";
 
 const registerUser = asyncHandler(async (req, res) => {
   const { userName, email, fullName, password } = req.body;

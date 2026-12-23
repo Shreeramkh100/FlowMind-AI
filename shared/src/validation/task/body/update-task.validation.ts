@@ -1,6 +1,5 @@
 import { z } from "zod";
 import { taskNameSchema, taskDescriptionSchema, optionalUserIdSchema } from "../../project/project.validation.js";
-import { TaskStatusEnum } from "../../../constant/taskStatus.constant.js";
 
 export const updateTaskSchema = z
   .strictObject({

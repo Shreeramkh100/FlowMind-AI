@@ -1,6 +1,6 @@
 // Constants
 export * from "./constant/userRoles.constant.js";
-export * from "./constant/taskStatus.constant.js";
+export * from "./constant/status.constant.js";
 
 // Auth
 //Common Validation

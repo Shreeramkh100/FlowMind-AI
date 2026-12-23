@@ -7,3 +7,7 @@ export const createProjectSchema = z.strictObject({
 });
 
 export type CreateProjectFormValues = z.infer<typeof createProjectSchema>;
+
+export const createProjectBodySchema = {
+  body: createProjectSchema,
+};

@@ -6,7 +6,7 @@ import verifyJWT from "../../middlewares/auth.middlewares.js";
 
 //Validators
 import validate from "../../middlewares/validator.middlewares.js";
-import { createProjectSchema, projectIdRequestSchema } from "@flowmind/shared";
+import { createProjectBodySchema, projectIdRequestSchema } from "@flowmind/shared";
 
 //RBAC Implementation
 import validateUserRole from "../../middlewares/roleBasedAccces.middlewares.js";
@@ -17,26 +17,29 @@ import taskRouter from "./task/task.routes.js";
 
 const projectRouter = Router();
 
-projectRouter.route("/").get(verifyJWT, getAllProjects).post(verifyJWT, validate(createProjectSchema), createProject);
+projectRouter
+  .route("/")
+  .get(verifyJWT, getAllProjects)
+  .post(verifyJWT, validate(createProjectBodySchema), createProject);
 
 projectRouter
   .route("/:projectId")
   .get(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.VIEW_PROJECT, "Get project details"),
     validate(projectIdRequestSchema),
+    validateUserRole(RoleBasedMapping.VIEW_PROJECT, "Get project details"),
     getProject,
   )
   .put(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.UPDATE_PROJECT, "Update project"),
     validate(projectIdRequestSchema),
+    validateUserRole(RoleBasedMapping.UPDATE_PROJECT, "Update project"),
     updateProject,
   )
   .delete(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.DELETE_PROJECT, "Delete project"),
     validate(projectIdRequestSchema),
+    validateUserRole(RoleBasedMapping.DELETE_PROJECT, "Delete project"),
     deleteProject,
   );
 

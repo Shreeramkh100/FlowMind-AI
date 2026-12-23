@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createSubtask, getSubtask, updateSubtask, deleteSubtask } from "./subtask.controllers.js";
+import { getAllSubTasks, createSubtask, getSubtask, updateSubtask, deleteSubtask } from "./subtask.controllers.js";
 
 // Middlewares
 import verifyJWT from "../../../../middlewares/auth.middlewares.js";
@@ -8,6 +8,7 @@ import checkTaskExists from "../../../../middlewares/checkTaskExists.middleware.
 //Validators
 import validate from "../../../../middlewares/validator.middlewares.js";
 import {
+  getAllSubtasksRequestSchema,
   createSubTaskRequestSchema,
   getSubTaskRequestSchema,
   deleteSubTaskRequestSchema,
@@ -22,6 +23,13 @@ const subtaskRouter = Router({ mergeParams: true });
 
 subtaskRouter
   .route("/")
+  .get(
+    verifyJWT,
+    validateUserRole(RoleBasedMapping.VIEW_SUBTASKS, "Get Subtasks"),
+    validate(getAllSubtasksRequestSchema),
+    checkTaskExists,
+    getAllSubTasks,
+  )
   .post(
     verifyJWT,
     validateUserRole(RoleBasedMapping.CREATE_SUBTASKS),

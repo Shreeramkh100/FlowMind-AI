@@ -7,6 +7,32 @@ import ProjectMember from "../../../../models/projectMember.models.js";
 import { TaskStatusEnum } from "@flowmind/shared";
 import { updateTaskStatus } from "./subtask.services.js";
 
+const getAllSubTasks = asyncHandler(async (req, res) => {
+  const { taskId } = req.params;
+
+  if (typeof taskId !== "string") {
+    throw new ApiError(400, "Invalid task ID");
+  }
+
+  const taskObjectId = new mongoose.Types.ObjectId(taskId);
+
+  const data = await Subtask.aggregate([
+    {
+      $match: {
+        task: taskObjectId,
+      },
+    },
+    {
+      $project: {
+        task: 0,
+        __v: 0,
+      },
+    },
+  ]);
+
+  return res.status(200).json(new ApiResponse(200, "Subtasks fetched successfully", data));
+});
+
 const createSubtask = asyncHandler(async (req, res) => {
   const user = req.user;
   const { name, description, assignedTo } = req.body;
@@ -179,4 +205,4 @@ const deleteSubtask = asyncHandler(async (req, res) => {
   return res.status(200).json(new ApiResponse(200, "Subtask deleted successfully"));
 });
 
-export { createSubtask, getSubtask, updateSubtask, deleteSubtask };
+export { getAllSubTasks, createSubtask, getSubtask, updateSubtask, deleteSubtask };

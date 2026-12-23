@@ -48,6 +48,7 @@ export * from "./validation/subtask/body/create-subtask.validation.js";
 export * from "./validation/subtask/body/update-subtask.validation.js";
 
 //Request Validation
+export * from "./validation/subtask/request/get-all-subtasks-request.validation.js";
 export * from "./validation/subtask/request/create-subtask-request.validation.js";
 export * from "./validation/subtask/request/get-and-delete-subtask-request.validation.js";
 export * from "./validation/subtask/request/update-subtask-request.validation.js";

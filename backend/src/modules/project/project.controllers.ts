@@ -3,9 +3,9 @@ import ProjectMember from "../../models/projectMember.models.js";
 import Project from "../../models/project.models.js";
 import Task from "../../models/task.models.js";
 import Subtask from "../../models/subtask.models.js";
-import asyncHandler from "../../utils/asyncHandler.js";
-import ApiResponse from "../../utils/apiResponse.js";
-import ApiError from "../../utils/apiError.js";
+import asyncHandler from "../../utils/asyncHandler.utils.js";
+import ApiResponse from "../../utils/apiResponse.utils.js";
+import ApiError from "../../utils/apiError.utils.js";
 import { UserRolesEnum } from "@flowmind/shared";
 
 const getAllProjects = asyncHandler(async (req, res) => {

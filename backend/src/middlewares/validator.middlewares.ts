@@ -2,7 +2,7 @@ import type { RequestHandler } from "express";
 import type { ParamsDictionary } from "express-serve-static-core";
 import type { ParsedQs } from "qs";
 import type { ZodType } from "zod";
-import ApiError from "../utils/apiError.js";
+import ApiError from "../utils/apiError.utils.js";
 
 type ValidationConfig = {
   body?: ZodType;

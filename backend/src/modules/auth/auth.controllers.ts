@@ -2,10 +2,10 @@ import crypto from "crypto";
 import jwt, { type JwtPayload } from "jsonwebtoken";
 import User from "../../models/users.models.js";
 import { authResetPasswordRoute, authVerifyEmailRoute } from "../../utils/constants/apiEndpoints.js";
-import ApiError from "../../utils/apiError.js";
-import ApiResponse from "../../utils/apiResponse.js";
-import asyncHandler from "../../utils/asyncHandler.js";
-import { emailVerificationContent, passwordResetContent, sendEmail } from "../../utils/sendEmail.js";
+import ApiError from "../../utils/apiError.utils.js";
+import ApiResponse from "../../utils/apiResponse.utils.js";
+import asyncHandler from "../../utils/asyncHandler.utils.js";
+import { emailVerificationContent, passwordResetContent, sendEmail } from "../../utils/sendEmail.utils.js";
 import { redis } from "../../config/redisConnection.js";
 import {
   cookieOptions,

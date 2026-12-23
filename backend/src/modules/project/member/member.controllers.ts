@@ -1,8 +1,8 @@
 import mongoose from "mongoose";
 import ProjectMember from "../../../models/projectMember.models.js";
-import asyncHandler from "../../../utils/asyncHandler.js";
-import ApiResponse from "../../../utils/apiResponse.js";
-import ApiError from "../../../utils/apiError.js";
+import asyncHandler from "../../../utils/asyncHandler.utils.js";
+import ApiResponse from "../../../utils/apiResponse.utils.js";
+import ApiError from "../../../utils/apiError.utils.js";
 import User from "../../../models/users.models.js";
 
 const getProjectMembers = asyncHandler(async (req, res) => {

@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
-import ApiError from "../utils/apiError.js";
+import ApiError from "../utils/apiError.utils.js";
 import Task from "../models/task.models.js";
-import asyncHandler from "../utils/asyncHandler.js";
+import asyncHandler from "../utils/asyncHandler.utils.js";
 
 const checkTaskExists = asyncHandler(async (req, res, next) => {
   const { projectId, taskId } = req.params;

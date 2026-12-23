@@ -1,7 +1,7 @@
 import type { CookieOptions } from "express";
 import type { Types } from "mongoose";
 import User from "../../models/users.models.js";
-import ApiError from "../../utils/apiError.js";
+import ApiError from "../../utils/apiError.utils.js";
 
 const cookieOptions: CookieOptions = {
   httpOnly: true,

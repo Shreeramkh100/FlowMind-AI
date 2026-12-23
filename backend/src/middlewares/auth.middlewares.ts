@@ -1,7 +1,7 @@
 import crypto from "crypto";
-import asyncHandler from "../utils/asyncHandler.js";
+import asyncHandler from "../utils/asyncHandler.utils.js";
 import User from "../models/users.models.js";
-import ApiError from "../utils/apiError.js";
+import ApiError from "../utils/apiError.utils.js";
 import jwt, { type JwtPayload } from "jsonwebtoken";
 import { redis } from "../config/redisConnection.js";
 

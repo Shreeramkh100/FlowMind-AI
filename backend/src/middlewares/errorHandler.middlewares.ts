@@ -1,7 +1,7 @@
 import type { ErrorRequestHandler } from "express";
 import mongoose from "mongoose";
 
-import ApiError from "../utils/apiError.js";
+import ApiError from "../utils/apiError.utils.js";
 
 const errorHandler: ErrorRequestHandler = (error, req, res, next) => {
   const isApiError = error instanceof ApiError;

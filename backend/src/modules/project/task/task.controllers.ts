@@ -3,6 +3,7 @@ import asyncHandler from "../../../utils/asyncHandler.js";
 import ApiResponse from "../../../utils/apiResponse.js";
 import ApiError from "../../../utils/apiError.js";
 import Task from "../../../models/task.models.js";
+import Subtask from "../../../models/subtask.models.js";
 import ProjectMember from "../../../models/projectMember.models.js";
 import { TaskStatusEnum } from "@flowmind/shared";
 
@@ -72,7 +73,6 @@ const createTask = asyncHandler(async (req, res) => {
   return res.status(201).json(new ApiResponse(201, "Task created successfully"));
 });
 
-//TODO: Get subtask also
 const getTask = asyncHandler(async (req, res) => {
   const { projectId, taskId } = req.params;
 
@@ -161,8 +161,7 @@ const updateTask = asyncHandler(async (req, res) => {
   return res.status(200).json(new ApiResponse(200, "Task updated successfully"));
 });
 
-//TODO:Deleting Task should also delete subtask
-const deleteTask = asyncHandler(async (req, res) => {
+const deleteTaskandSubtasks = asyncHandler(async (req, res) => {
   const { projectId, taskId } = req.params;
 
   if (typeof projectId !== "string") {
@@ -185,7 +184,10 @@ const deleteTask = asyncHandler(async (req, res) => {
     throw new ApiError(404, "Task not found");
   }
 
-  return res.status(200).json(new ApiResponse(200, "Task deleted successfully"));
+  // Delete all subtasks belonging to this task
+  await Subtask.deleteMany({ task: taskObjectId });
+
+  return res.status(200).json(new ApiResponse(200, "Task and subtasks deleted successfully"));
 });
 
-export { getAllTasks, createTask, getTask, updateTask, deleteTask };
+export { getAllTasks, createTask, getTask, updateTask, deleteTaskandSubtasks };

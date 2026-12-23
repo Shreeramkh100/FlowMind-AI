@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getAllTasks, createTask, getTask, updateTask, deleteTask } from "./task.controllers.js";
+import { getAllTasks, createTask, getTask, updateTask, deleteTaskandSubtasks } from "./task.controllers.js";
 
 // Middlewares
 import verifyJWT from "../../../middlewares/auth.middlewares.js";
@@ -50,7 +50,7 @@ taskRouter
     verifyJWT,
     validateUserRole(RoleBasedMapping.DELETE_TASKS, "Delete Task"),
     validate(deleteTaskRequestSchema),
-    deleteTask,
+    deleteTaskandSubtasks,
   );
 
 // Project subtask routes

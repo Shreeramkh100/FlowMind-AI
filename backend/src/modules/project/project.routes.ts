@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { listAllProjects, createProject, getProject, updateProject, deleteProject } from "./project.controllers.js";
+import { getAllProjects, createProject, getProject, updateProject, deleteProject } from "./project.controllers.js";
 
 // Middlewares
 import verifyJWT from "../../middlewares/auth.middlewares.js";
@@ -17,7 +17,7 @@ import taskRouter from "./task/task.routes.js";
 
 const projectRouter = Router();
 
-projectRouter.route("/").get(verifyJWT, listAllProjects).post(verifyJWT, validate(createProjectSchema), createProject);
+projectRouter.route("/").get(verifyJWT, getAllProjects).post(verifyJWT, validate(createProjectSchema), createProject);
 
 projectRouter
   .route("/:projectId")

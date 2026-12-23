@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getallTasks, createTask, getTask, updateTask, deleteTask } from "./task.controllers.js";
+import { getAllTasks, createTask, getTask, updateTask, deleteTask } from "./task.controllers.js";
 
 // Middlewares
 import verifyJWT from "../../../middlewares/auth.middlewares.js";
@@ -28,7 +28,7 @@ taskRouter
     verifyJWT,
     validateUserRole(RoleBasedMapping.VIEW_TASKS, "Get Tasks"),
     validate(getAllTasksRequestSchema),
-    getallTasks,
+    getAllTasks,
   )
   .post(
     verifyJWT,

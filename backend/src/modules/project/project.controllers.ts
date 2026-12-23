@@ -6,17 +6,19 @@ import ApiResponse from "../../utils/apiResponse.js";
 import ApiError from "../../utils/apiError.js";
 import { UserRolesEnum } from "@flowmind/shared";
 
-const listAllProjects = asyncHandler(async (req, res) => {
+const getAllProjects = asyncHandler(async (req, res) => {
   const user = req.user;
 
   if (!user) {
     throw new ApiError(401, "Unauthorized access");
   }
 
+  const userObjectId = new mongoose.Types.ObjectId(user._id);
+
   const data = await ProjectMember.aggregate([
     // Step 1: Find all projects the current user is a member of
     {
-      $match: { user: user._id },
+      $match: { user: userObjectId },
     },
     // Step 2: Fetch the details of each project.
     // The "project" field in ProjectMember matches the "_id" field in Projects.
@@ -187,4 +189,4 @@ const deleteProject = asyncHandler(async (req, res) => {
   return res.status(200).json(new ApiResponse(200, "Project deleted successfully"));
 });
 
-export { listAllProjects, createProject, getProject, updateProject, deleteProject };
+export { getAllProjects, createProject, getProject, updateProject, deleteProject };

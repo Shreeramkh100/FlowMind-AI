@@ -6,7 +6,7 @@ import Task from "../../../models/task.models.js";
 import ProjectMember from "../../../models/projectMember.models.js";
 import { TaskStatusEnum } from "@flowmind/shared";
 
-const getallTasks = asyncHandler(async (req, res) => {
+const getAllTasks = asyncHandler(async (req, res) => {
   const { projectId } = req.params;
 
   if (typeof projectId !== "string") {
@@ -111,7 +111,7 @@ const getTask = asyncHandler(async (req, res) => {
 //TODO: Implement Attachments
 const updateTask = asyncHandler(async (req, res) => {
   const user = req.user;
-  // const { name, description, status, assignedTo } = req.body;
+  // const { name, description,assignedTo } = req.body;
   const updates = { ...req.body }; //Recieves only values sent from UI
   const { projectId, taskId } = req.params;
 
@@ -188,4 +188,4 @@ const deleteTask = asyncHandler(async (req, res) => {
   return res.status(200).json(new ApiResponse(200, "Task deleted successfully"));
 });
 
-export { getallTasks, createTask, getTask, updateTask, deleteTask };
+export { getAllTasks, createTask, getTask, updateTask, deleteTask };

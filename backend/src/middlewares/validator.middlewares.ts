@@ -4,30 +4,22 @@ import type { ParsedQs } from "qs";
 import type { ZodType } from "zod";
 import ApiError from "../utils/apiError.js";
 
-type RequestSchemas = {
+type ValidationConfig = {
   body?: ZodType;
   params?: ZodType;
   query?: ZodType;
 };
 
-type ValidationConfig = ZodType | RequestSchemas;
-
-const isRequestSchemas = (value: ValidationConfig): value is RequestSchemas => {
-  return !("safeParse" in value);
-};
-
-const validate = (schema: ValidationConfig): RequestHandler => {
-  const schemas: RequestSchemas = isRequestSchemas(schema) ? schema : { body: schema };
-
+const validate = (schemas: ValidationConfig): RequestHandler => {
   return (req, res, next) => {
     const errors: Record<string, string>[] = [];
 
     for (const target of ["body", "params", "query"] as const) {
-      const targetSchema = schemas[target];
+      const schema = schemas[target];
 
-      if (!targetSchema) continue;
+      if (!schema) continue;
 
-      const result = targetSchema.safeParse(req[target]);
+      const result = schema.safeParse(req[target]);
 
       if (result.success) {
         switch (target) {
@@ -53,10 +45,10 @@ const validate = (schema: ValidationConfig): RequestHandler => {
     }
 
     if (errors.length > 0) {
-      throw new ApiError(400, "Data is Invalid", errors);
+      throw new ApiError(400, "Data is invalid", errors);
     }
 
-    return next();
+    next();
   };
 };
 

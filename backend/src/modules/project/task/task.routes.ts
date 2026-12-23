@@ -32,7 +32,7 @@ taskRouter
   )
   .post(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.CREATE_TASKS, "Create Tasks"),
+    validateUserRole(RoleBasedMapping.CREATE_TASKS, "Create Task"),
     validate(createTaskRequestSchema),
     createTask,
   );

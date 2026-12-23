@@ -1,6 +1,8 @@
 import mongoose from "mongoose";
 import ProjectMember from "../../models/projectMember.models.js";
 import Project from "../../models/project.models.js";
+import Task from "../../models/task.models.js";
+import Subtask from "../../models/subtask.models.js";
 import asyncHandler from "../../utils/asyncHandler.js";
 import ApiResponse from "../../utils/apiResponse.js";
 import ApiError from "../../utils/apiError.js";
@@ -112,11 +114,14 @@ const getProject = asyncHandler(async (req, res) => {
     throw new ApiError(400, "Invalid project ID");
   }
 
+  const projectObjectId = new mongoose.Types.ObjectId(projectId);
+  const userObjectId = new mongoose.Types.ObjectId(user._id);
+
   const data = await ProjectMember.aggregate([
     {
       $match: {
-        user: user._id,
-        project: new mongoose.Types.ObjectId(projectId),
+        user: userObjectId,
+        project: projectObjectId,
       },
     },
     {
@@ -176,17 +181,34 @@ const updateProject = asyncHandler(async (req, res) => {
 const deleteProject = asyncHandler(async (req, res) => {
   const { projectId } = req.params;
 
-  const project = await Project.findById(projectId);
+  if (typeof projectId !== "string") {
+    throw new ApiError(400, "Invalid project ID");
+  }
+
+  const projectObjectId = new mongoose.Types.ObjectId(projectId);
+
+  const project = await Project.findById(projectObjectId);
 
   if (!project) {
     throw new ApiError(404, "Project not found");
   }
 
-  await project.deleteOne();
-  // TODO: Delete associated ProjectMember, Task, Subtask, and Note records
-  // when implementing cascading project deletion.
+  const tasks = await Task.find({ project: projectObjectId }).select("_id").lean();
 
-  return res.status(200).json(new ApiResponse(200, "Project deleted successfully"));
+  const taskIds = tasks.map((task) => task._id);
+
+  // Delete all subtasks associated with the project's tasks
+  await Subtask.deleteMany({ task: { $in: taskIds } });
+
+  // Delete all tasks belonging to the project
+  await Task.deleteMany({ project: projectObjectId });
+
+  // Delete the project
+  await project.deleteOne();
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, "Project and all associated tasks and subtasks deleted successfully"));
 });
 
 export { getAllProjects, createProject, getProject, updateProject, deleteProject };

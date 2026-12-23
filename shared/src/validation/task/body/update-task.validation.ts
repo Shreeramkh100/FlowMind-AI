@@ -6,7 +6,6 @@ export const updateTaskSchema = z
   .strictObject({
     name: taskNameSchema.optional(),
     description: taskDescriptionSchema.optional(),
-    status: z.enum(TaskStatusEnum).optional(),
     assignedTo: optionalUserIdSchema,
   })
   .refine((data) => Object.keys(data).length > 0, {

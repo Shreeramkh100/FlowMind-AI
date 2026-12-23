@@ -1,6 +1,7 @@
 export const TaskStatusEnum = {
   TODO: "todo",
   IN_PROGRESS: "in_progress",
+  BLOCKED: "blocked",
   DONE: "done",
 } as const;
 

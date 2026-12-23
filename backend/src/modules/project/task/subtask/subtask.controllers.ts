@@ -5,6 +5,7 @@ import ApiError from "../../../../utils/apiError.js";
 import Subtask from "../../../../models/subtask.models.js";
 import ProjectMember from "../../../../models/projectMember.models.js";
 import { TaskStatusEnum } from "@flowmind/shared";
+import { updateTaskStatus } from "./subtask.services.js";
 
 const createSubtask = asyncHandler(async (req, res) => {
   const user = req.user;
@@ -47,6 +48,9 @@ const createSubtask = asyncHandler(async (req, res) => {
     assignedTo: assignedToObjectId,
     assignedBy: assignedToObjectId ? user._id : null,
   });
+
+  // Recalculate the parent task status based on its subtasks
+  await updateTaskStatus(taskId);
 
   return res.status(201).json(new ApiResponse(201, "Subtask created successfully"));
 });
@@ -91,6 +95,7 @@ const updateSubtask = asyncHandler(async (req, res) => {
   // const { name, description, status, assignedTo } = req.body;
   const updates = { ...req.body }; //Recieves only values sent from UI
   const { projectId, taskId, subtaskId } = req.params;
+  const shouldUpdateTaskStatus = updates.status !== undefined;
 
   if (!user) {
     throw new ApiError(401, "Unauthorized access");
@@ -138,6 +143,11 @@ const updateSubtask = asyncHandler(async (req, res) => {
     throw new ApiError(404, "Subtask not found");
   }
 
+  // Recalculate the parent task status based on its subtasks
+  if (shouldUpdateTaskStatus) {
+    await updateTaskStatus(taskId);
+  }
+
   return res.status(200).json(new ApiResponse(200, "Subtask updated successfully"));
 });
 
@@ -162,6 +172,9 @@ const deleteSubtask = asyncHandler(async (req, res) => {
   if (!subtask) {
     throw new ApiError(404, "Subtask not found");
   }
+
+  // Recalculate the parent task status based on its subtasks
+  await updateTaskStatus(taskId);
 
   return res.status(200).json(new ApiResponse(200, "Subtask deleted successfully"));
 });

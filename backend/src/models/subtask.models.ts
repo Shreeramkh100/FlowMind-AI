@@ -1,11 +1,11 @@
 import { Schema, model, Types } from "mongoose";
-import { TaskStatusEnum, AvailableTaskStatuses, type TaskStatus } from "@flowmind/shared";
+import { StatusEnum, AvailableStatuses, type Status } from "@flowmind/shared";
 
 interface Subtask {
   task: Types.ObjectId;
   name: string;
   description: string;
-  status: TaskStatus;
+  status: Status;
   createdBy: Types.ObjectId;
   assignedTo: Types.ObjectId | null;
   assignedBy: Types.ObjectId | null;
@@ -32,8 +32,8 @@ const subTaskSchema = new Schema<Subtask>(
     },
     status: {
       type: String,
-      enum: AvailableTaskStatuses,
-      default: TaskStatusEnum.TODO,
+      enum: AvailableStatuses,
+      default: StatusEnum.TODO,
       required: true,
     },
     createdBy: {

@@ -4,8 +4,8 @@ import ApiResponse from "../../../../utils/apiResponse.js";
 import ApiError from "../../../../utils/apiError.js";
 import Subtask from "../../../../models/subtask.models.js";
 import ProjectMember from "../../../../models/projectMember.models.js";
-import { TaskStatusEnum } from "@flowmind/shared";
-import { updateTaskStatus } from "./subtask.services.js";
+import { StatusEnum } from "@flowmind/shared";
+import { updateTaskStatus } from "../task.services.js";
 
 const getAllSubTasks = asyncHandler(async (req, res) => {
   const { taskId } = req.params;
@@ -69,7 +69,7 @@ const createSubtask = asyncHandler(async (req, res) => {
     task: taskObjectId,
     name: name,
     description: description,
-    status: TaskStatusEnum.TODO,
+    status: StatusEnum.TODO,
     createdBy: user._id,
     assignedTo: assignedToObjectId,
     assignedBy: assignedToObjectId ? user._id : null,

@@ -5,7 +5,7 @@ import ApiError from "../../../utils/apiError.js";
 import Task from "../../../models/task.models.js";
 import Subtask from "../../../models/subtask.models.js";
 import ProjectMember from "../../../models/projectMember.models.js";
-import { TaskStatusEnum } from "@flowmind/shared";
+import { StatusEnum } from "@flowmind/shared";
 
 const getAllTasks = asyncHandler(async (req, res) => {
   const { projectId } = req.params;
@@ -64,7 +64,7 @@ const createTask = asyncHandler(async (req, res) => {
     project: projectObjectId,
     name: name,
     description: description,
-    status: TaskStatusEnum.TODO,
+    status: StatusEnum.TODO,
     createdBy: user._id,
     assignedTo: assignedToObjectId,
     assignedBy: assignedToObjectId ? user._id : null,

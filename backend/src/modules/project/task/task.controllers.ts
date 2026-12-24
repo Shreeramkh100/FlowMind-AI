@@ -6,6 +6,7 @@ import Task from "../../../models/task.models.js";
 import Subtask from "../../../models/subtask.models.js";
 import ProjectMember from "../../../models/projectMember.models.js";
 import { StatusEnum } from "@flowmind/shared";
+import { updateProjectStatus } from "../project.services.js";
 
 const getAllTasks = asyncHandler(async (req, res) => {
   const { projectId } = req.params;
@@ -16,21 +17,11 @@ const getAllTasks = asyncHandler(async (req, res) => {
 
   const projectObjectId = new mongoose.Types.ObjectId(projectId);
 
-  const data = await Task.aggregate([
-    {
-      $match: {
-        project: projectObjectId,
-      },
-    },
-    {
-      $project: {
-        project: 0,
-        __v: 0,
-      },
-    },
-  ]);
+  const data = await Task.find({ project: projectObjectId }).select("-project -__v").lean();
 
-  return res.status(200).json(new ApiResponse(200, "Tasks fetched successfully", data));
+  return res
+    .status(200)
+    .json(new ApiResponse(200, data.length === 0 ? "No tasks found" : "Tasks fetched successfully", data));
 });
 
 const createTask = asyncHandler(async (req, res) => {
@@ -70,6 +61,9 @@ const createTask = asyncHandler(async (req, res) => {
     assignedBy: assignedToObjectId ? user._id : null,
   });
 
+  // Recalculate the parent project status based on its tasks
+  await updateProjectStatus(projectObjectId);
+
   return res.status(201).json(new ApiResponse(201, "Task created successfully"));
 });
 
@@ -86,22 +80,14 @@ const getTask = asyncHandler(async (req, res) => {
   const projectObjectId = new mongoose.Types.ObjectId(projectId);
   const taskObjectId = new mongoose.Types.ObjectId(taskId);
 
-  const data = await Task.aggregate([
-    {
-      $match: {
-        project: projectObjectId,
-        _id: taskObjectId,
-      },
-    },
-    {
-      $project: {
-        project: 0,
-        __v: 0,
-      },
-    },
-  ]);
+  const data = await Task.findOne({
+    _id: taskObjectId,
+    project: projectObjectId,
+  })
+    .select("-project -__v")
+    .lean();
 
-  if (data.length === 0) {
+  if (!data) {
     throw new ApiError(404, "Task not found");
   }
 
@@ -161,7 +147,7 @@ const updateTask = asyncHandler(async (req, res) => {
   return res.status(200).json(new ApiResponse(200, "Task updated successfully"));
 });
 
-const deleteTaskandSubtasks = asyncHandler(async (req, res) => {
+const deleteTaskSubtasks = asyncHandler(async (req, res) => {
   const { projectId, taskId } = req.params;
 
   if (typeof projectId !== "string") {
@@ -175,19 +161,23 @@ const deleteTaskandSubtasks = asyncHandler(async (req, res) => {
   const projectObjectId = new mongoose.Types.ObjectId(projectId);
   const taskObjectId = new mongoose.Types.ObjectId(taskId);
 
-  const task = await Task.findOneAndDelete({
+  // Delete all subtasks belonging to this task
+  await Subtask.deleteMany({ task: taskObjectId });
+
+  // Delete the task
+  const deletedTask = await Task.deleteOne({
     _id: taskObjectId,
     project: projectObjectId,
   });
 
-  if (!task) {
+  if (deletedTask.deletedCount === 0) {
     throw new ApiError(404, "Task not found");
   }
 
-  // Delete all subtasks belonging to this task
-  await Subtask.deleteMany({ task: taskObjectId });
+  // Recalculate the parent project status based on its tasks
+  await updateProjectStatus(projectObjectId);
 
   return res.status(200).json(new ApiResponse(200, "Task and subtasks deleted successfully"));
 });
 
-export { getAllTasks, createTask, getTask, updateTask, deleteTaskandSubtasks };
+export { getAllTasks, createTask, getTask, updateTask, deleteTaskSubtasks };

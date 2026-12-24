@@ -1,8 +1,9 @@
 import { Router } from "express";
-import { getAllTasks, createTask, getTask, updateTask, deleteTaskandSubtasks } from "./task.controllers.js";
+import { getAllTasks, createTask, getTask, updateTask, deleteTaskSubtasks } from "./task.controllers.js";
 
 // Middlewares
 import verifyJWT from "../../../middlewares/auth.middlewares.js";
+import checkTaskExists from "../../../middlewares/checkTaskExists.middleware.js";
 
 //Validators
 import validate from "../../../middlewares/validator.middlewares.js";
@@ -39,18 +40,26 @@ taskRouter
 
 taskRouter
   .route("/:taskId")
-  .get(verifyJWT, validateUserRole(RoleBasedMapping.VIEW_TASKS, "Get Task"), validate(getTaskRequestSchema), getTask)
+  .get(
+    verifyJWT,
+    validateUserRole(RoleBasedMapping.VIEW_TASKS, "Get Task"),
+    validate(getTaskRequestSchema),
+    checkTaskExists,
+    getTask,
+  )
   .put(
     verifyJWT,
     validateUserRole(RoleBasedMapping.UPDATE_TASKS, "Update Task"),
     validate(updateTaskRequestSchema),
+    checkTaskExists,
     updateTask,
   )
   .delete(
     verifyJWT,
     validateUserRole(RoleBasedMapping.DELETE_TASKS, "Delete Task"),
     validate(deleteTaskRequestSchema),
-    deleteTaskandSubtasks,
+    checkTaskExists,
+    deleteTaskSubtasks,
   );
 
 // Project subtask routes

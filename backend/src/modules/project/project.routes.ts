@@ -4,7 +4,7 @@ import {
   createProject,
   getProject,
   updateProject,
-  deleteProjectTaskSubtasks,
+  deleteProjectAndRelatedData,
 } from "./project.controllers.js";
 
 // Middlewares
@@ -46,7 +46,7 @@ projectRouter
     verifyJWT,
     validate(projectIdRequestSchema),
     validateUserRole(RoleBasedMapping.DELETE_PROJECT, "Delete project"),
-    deleteProjectTaskSubtasks,
+    deleteProjectAndRelatedData,
   );
 
 // Project member routes

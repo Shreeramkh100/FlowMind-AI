@@ -1,5 +1,11 @@
 import { Router } from "express";
-import { getAllProjects, createProject, getProject, updateProject, deleteProject } from "./project.controllers.js";
+import {
+  getAllProjects,
+  createProject,
+  getProject,
+  updateProject,
+  deleteProjectTaskSubtasks,
+} from "./project.controllers.js";
 
 // Middlewares
 import verifyJWT from "../../middlewares/auth.middlewares.js";
@@ -40,7 +46,7 @@ projectRouter
     verifyJWT,
     validate(projectIdRequestSchema),
     validateUserRole(RoleBasedMapping.DELETE_PROJECT, "Delete project"),
-    deleteProject,
+    deleteProjectTaskSubtasks,
   );
 
 // Project member routes

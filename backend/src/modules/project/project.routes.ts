@@ -18,6 +18,7 @@ import { createProjectBodySchema, projectIdRequestSchema } from "@flowmind/share
 import validateUserRole from "../../middlewares/roleBasedAccces.middlewares.js";
 import { RoleBasedMapping } from "../../utils/constants/roleBasedMapping.js";
 
+import noteRouter from "./note/note.routes.js";
 import projectMemberRouter from "./member/member.routes.js";
 import taskRouter from "./task/task.routes.js";
 
@@ -48,6 +49,9 @@ projectRouter
     validateUserRole(RoleBasedMapping.DELETE_PROJECT, "Delete project"),
     deleteProjectAndRelatedData,
   );
+
+// Project task routes
+projectRouter.use("/:projectId/notes", noteRouter);
 
 // Project member routes
 projectRouter.use("/:projectId/members", projectMemberRouter);

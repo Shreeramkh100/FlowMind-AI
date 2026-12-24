@@ -7,6 +7,7 @@ import ProjectMember from "../../../../models/projectMember.models.js";
 import { StatusEnum } from "@flowmind/shared";
 import { updateTaskStatus } from "../task.services.js";
 
+//TODO Delete or update in subtask is not linked to project sttus yet
 const getAllSubTasks = asyncHandler(async (req, res) => {
   const { taskId } = req.params;
 
@@ -16,21 +17,11 @@ const getAllSubTasks = asyncHandler(async (req, res) => {
 
   const taskObjectId = new mongoose.Types.ObjectId(taskId);
 
-  const data = await Subtask.aggregate([
-    {
-      $match: {
-        task: taskObjectId,
-      },
-    },
-    {
-      $project: {
-        task: 0,
-        __v: 0,
-      },
-    },
-  ]);
+  const data = await Subtask.find({ task: taskObjectId }).select("-task -__v").lean();
 
-  return res.status(200).json(new ApiResponse(200, "Subtasks fetched successfully", data));
+  return res
+    .status(200)
+    .json(new ApiResponse(200, data.length === 0 ? "No subtasks found" : "Subtasks fetched successfully", data));
 });
 
 const createSubtask = asyncHandler(async (req, res) => {
@@ -94,22 +85,14 @@ const getSubtask = asyncHandler(async (req, res) => {
   const taskObjectId = new mongoose.Types.ObjectId(taskId);
   const subtaskObjectId = new mongoose.Types.ObjectId(subtaskId);
 
-  const data = await Subtask.aggregate([
-    {
-      $match: {
-        task: taskObjectId,
-        _id: subtaskObjectId,
-      },
-    },
-    {
-      $project: {
-        task: 0,
-        __v: 0,
-      },
-    },
-  ]);
+  const data = await Subtask.findOne({
+    _id: subtaskObjectId,
+    task: taskObjectId,
+  })
+    .select("-task -__v")
+    .lean();
 
-  if (data.length === 0) {
+  if (!data) {
     throw new ApiError(404, "Subtask not found");
   }
 
@@ -159,13 +142,13 @@ const updateSubtask = asyncHandler(async (req, res) => {
     updates.assignedBy = assignedToObjectId ? user._id : null;
   }
 
-  const subtask = await Subtask.findOneAndUpdate(
+  const updatedSubTask = await Subtask.updateOne(
     { _id: subtaskObjectId, task: taskObjectId },
     { $set: updates },
-    { returnDocument: "after", runValidators: true },
+    { runValidators: true },
   );
 
-  if (!subtask) {
+  if (updatedSubTask.matchedCount === 0) {
     throw new ApiError(404, "Subtask not found");
   }
 
@@ -190,12 +173,12 @@ const deleteSubtask = asyncHandler(async (req, res) => {
   const taskObjectId = new mongoose.Types.ObjectId(taskId);
   const subtaskObjectId = new mongoose.Types.ObjectId(subtaskId);
 
-  const subtask = await Subtask.findOneAndDelete({
+  const deletedSubTask = await Subtask.deleteOne({
     _id: subtaskObjectId,
     task: taskObjectId,
   });
 
-  if (!subtask) {
+  if (deletedSubTask.deletedCount === 0) {
     throw new ApiError(404, "Subtask not found");
   }
 

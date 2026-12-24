@@ -134,13 +134,13 @@ const updateTask = asyncHandler(async (req, res) => {
     updates.assignedBy = assignedToObjectId ? user._id : null;
   }
 
-  const task = await Task.findOneAndUpdate(
+  const updatedTask = await Task.updateOne(
     { _id: taskObjectId, project: projectObjectId },
     { $set: updates },
-    { returnDocument: "after", runValidators: true },
+    { runValidators: true },
   );
 
-  if (!task) {
+  if (updatedTask.matchedCount === 0) {
     throw new ApiError(404, "Task not found");
   }
 

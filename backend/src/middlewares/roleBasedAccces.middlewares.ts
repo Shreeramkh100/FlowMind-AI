@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import asyncHandler from "../utils/asyncHandler.utils.js";
+import Project from "../models/project.models.js";
 import ProjectMember from "../models/projectMember.models.js";
 import ApiError from "../utils/apiError.utils.js";
 import { type UserRole } from "@flowmind/shared";
@@ -19,10 +20,20 @@ const validateUserRole = (roles: UserRole[] = [], message = "perform this action
 
     const projectObjectId = new mongoose.Types.ObjectId(projectId);
 
+    // Check whether the project exists
+    const project = await Project.exists({ _id: projectObjectId });
+
+    if (!project) {
+      throw new ApiError(404, "Project not found");
+    }
+
+    // Check whether the user is a member of the project
     const projectMember = await ProjectMember.findOne({
       user: user._id,
       project: projectObjectId,
-    });
+    })
+      .select("role")
+      .lean();
 
     if (!projectMember) {
       throw new ApiError(404, "Project not found or you do not have access to it");

@@ -76,7 +76,7 @@ const createSubtask = asyncHandler(async (req, res) => {
   });
 
   // Recalculate the parent task status based on its subtasks
-  await updateTaskStatus(taskId);
+  await updateTaskStatus(taskObjectId);
 
   return res.status(201).json(new ApiResponse(201, "Subtask created successfully"));
 });
@@ -171,7 +171,7 @@ const updateSubtask = asyncHandler(async (req, res) => {
 
   // Recalculate the parent task status based on its subtasks
   if (shouldUpdateTaskStatus) {
-    await updateTaskStatus(taskId);
+    await updateTaskStatus(taskObjectId);
   }
 
   return res.status(200).json(new ApiResponse(200, "Subtask updated successfully"));
@@ -200,7 +200,7 @@ const deleteSubtask = asyncHandler(async (req, res) => {
   }
 
   // Recalculate the parent task status based on its subtasks
-  await updateTaskStatus(taskId);
+  await updateTaskStatus(taskObjectId);
 
   return res.status(200).json(new ApiResponse(200, "Subtask deleted successfully"));
 });

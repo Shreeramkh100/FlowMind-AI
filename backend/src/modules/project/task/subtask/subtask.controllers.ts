@@ -7,7 +7,6 @@ import ProjectMember from "../../../../models/projectMember.models.js";
 import { StatusEnum } from "@flowmind/shared";
 import { updateTaskAndProjectStatus } from "../task.services.js";
 
-//TODO Delete or update in subtask is not linked to project sttus yet
 const getAllSubTasks = asyncHandler(async (req, res) => {
   const { taskId } = req.params;
 

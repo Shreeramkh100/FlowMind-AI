@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { PROJECT_RULES } from "./project.config.js";
 
-const { project, task, subtask } = PROJECT_RULES;
+const { project, note, task, subtask } = PROJECT_RULES;
 
 // Reusable project validation components
 export const projectNameSchema = z
@@ -18,6 +18,13 @@ export const projectDescriptionSchema = z
     `Project description must be at least ${project.description.minLength} characters`,
   )
   .max(project.description.maxLength, `Project description cannot exceed ${project.description.maxLength} characters`);
+
+//Reusable note validation components
+export const noteContentSchema = z
+  .string()
+  .trim()
+  .min(note.content.minLength, `Note content must be at least ${note.content.minLength} characters`)
+  .max(note.content.maxLength, `Note content cannot exceed ${note.content.maxLength} characters`);
 
 // Reusable task validation components
 export const taskNameSchema = z
@@ -49,12 +56,16 @@ export const subtaskDescriptionSchema = z
   .max(subtask.description.maxLength, `Subtask description cannot exceed ${subtask.description.maxLength} characters`);
 
 // Reusable ID validators
-export const projectIdSchema = z.string().regex(/^[a-f\d]{24}$/i, "Invalid project ID");
+const createObjectIdSchema = (message: string) => z.string().regex(/^[a-f\d]{24}$/i, message);
 
-export const userIdSchema = z.string().regex(/^[a-f\d]{24}$/i, "Invalid member ID");
+export const projectIdSchema = createObjectIdSchema("Invalid project ID");
+
+export const noteIdSchema = createObjectIdSchema("Invalid note ID");
+
+export const userIdSchema = createObjectIdSchema("Invalid member ID");
 
 export const optionalUserIdSchema = userIdSchema.nullable().optional();
 
-export const taskIdSchema = z.string().regex(/^[a-f\d]{24}$/i, "Invalid task ID");
+export const taskIdSchema = createObjectIdSchema("Invalid task ID");
 
-export const subtaskIdSchema = z.string().regex(/^[a-f\d]{24}$/i, "Invalid subtask ID");
+export const subtaskIdSchema = createObjectIdSchema("Invalid subtask ID");

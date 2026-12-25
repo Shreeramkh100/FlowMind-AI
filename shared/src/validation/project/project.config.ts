@@ -9,7 +9,12 @@ export const PROJECT_RULES = {
       maxLength: 500,
     },
   },
-
+  note: {
+    content: {
+      minLength: 5,
+      maxLength: 500,
+    },
+  },
   task: {
     name: {
       minLength: 5,

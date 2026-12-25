@@ -5,7 +5,7 @@ import ApiError from "../../../../utils/apiError.utils.js";
 import Subtask from "../../../../models/subtask.models.js";
 import ProjectMember from "../../../../models/projectMember.models.js";
 import { StatusEnum } from "@flowmind/shared";
-import { updateTaskStatus } from "../task.services.js";
+import { updateTaskAndProjectStatus } from "../task.services.js";
 
 //TODO Delete or update in subtask is not linked to project sttus yet
 const getAllSubTasks = asyncHandler(async (req, res) => {
@@ -66,8 +66,8 @@ const createSubtask = asyncHandler(async (req, res) => {
     assignedBy: assignedToObjectId ? user._id : null,
   });
 
-  // Recalculate the parent task status based on its subtasks
-  await updateTaskStatus(taskObjectId);
+  // Recalculate parent task and project statuses
+  await updateTaskAndProjectStatus(taskObjectId, projectObjectId);
 
   return res.status(201).json(new ApiResponse(201, "Subtask created successfully"));
 });
@@ -152,24 +152,27 @@ const updateSubtask = asyncHandler(async (req, res) => {
     throw new ApiError(404, "Subtask not found");
   }
 
-  // Recalculate the parent task status based on its subtasks
+  // Recalculate parent task and project statuses
   if (shouldUpdateTaskStatus) {
-    await updateTaskStatus(taskObjectId);
+    await updateTaskAndProjectStatus(taskObjectId, projectObjectId);
   }
 
   return res.status(200).json(new ApiResponse(200, "Subtask updated successfully"));
 });
 
 const deleteSubtask = asyncHandler(async (req, res) => {
-  const { taskId, subtaskId } = req.params;
+  const { projectId, taskId, subtaskId } = req.params;
 
+  if (typeof projectId !== "string") {
+    throw new ApiError(400, "Invalid project ID");
+  }
   if (typeof taskId !== "string") {
     throw new ApiError(400, "Invalid task ID");
   }
   if (typeof subtaskId !== "string") {
     throw new ApiError(400, "Invalid subtask ID");
   }
-
+  const projectObjectId = new mongoose.Types.ObjectId(projectId);
   const taskObjectId = new mongoose.Types.ObjectId(taskId);
   const subtaskObjectId = new mongoose.Types.ObjectId(subtaskId);
 
@@ -182,8 +185,8 @@ const deleteSubtask = asyncHandler(async (req, res) => {
     throw new ApiError(404, "Subtask not found");
   }
 
-  // Recalculate the parent task status based on its subtasks
-  await updateTaskStatus(taskObjectId);
+  // Recalculate parent task and project statuses
+  await updateTaskAndProjectStatus(taskObjectId, projectObjectId);
 
   return res.status(200).json(new ApiResponse(200, "Subtask deleted successfully"));
 });

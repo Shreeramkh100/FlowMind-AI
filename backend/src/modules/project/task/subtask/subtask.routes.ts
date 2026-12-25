@@ -25,16 +25,16 @@ subtaskRouter
   .route("/")
   .get(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.VIEW_SUBTASKS, "Get Subtasks"),
     validate(getAllSubtasksRequestSchema),
     checkTaskExists,
+    validateUserRole(RoleBasedMapping.VIEW_SUBTASKS, "Get Subtasks"),
     getAllSubTasks,
   )
   .post(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.CREATE_SUBTASKS),
     validate(createSubTaskRequestSchema),
     checkTaskExists,
+    validateUserRole(RoleBasedMapping.CREATE_SUBTASKS),
     createSubtask,
   );
 
@@ -42,23 +42,23 @@ subtaskRouter
   .route("/:subtaskId")
   .get(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.VIEW_SUBTASKS, "Get Subtask"),
     validate(getSubTaskRequestSchema),
     checkTaskExists,
+    validateUserRole(RoleBasedMapping.VIEW_SUBTASKS, "Get Subtask"),
     getSubtask,
   )
   .put(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.UPDATE_SUBTASKS, "Update Subtask"),
     validate(updateSubTaskRequestSchema),
     checkTaskExists,
+    validateUserRole(RoleBasedMapping.UPDATE_SUBTASKS, "Update Subtask"),
     updateSubtask,
   )
   .delete(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.DELETE_SUBTASKS, "Delete Subtask"),
     validate(deleteSubTaskRequestSchema),
     checkTaskExists,
+    validateUserRole(RoleBasedMapping.DELETE_SUBTASKS, "Delete Subtask"),
     deleteSubtask,
   );
 

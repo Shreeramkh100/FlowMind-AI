@@ -23,14 +23,14 @@ noteRouter
   .route("/")
   .get(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.VIEW_NOTES, "Get Notes"),
     validate(getAllNotesRequestSchema),
+    validateUserRole(RoleBasedMapping.VIEW_NOTES, "Get Notes"),
     getAllNotes,
   )
   .post(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.CREATE_NOTES, "Create Note"),
     validate(createNoteRequestSchema),
+    validateUserRole(RoleBasedMapping.CREATE_NOTES, "Create Note"),
     createNote,
   );
 
@@ -38,14 +38,14 @@ noteRouter
   .route("/:noteId")
   .put(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.UPDATE_NOTES, "Update Note"),
     validate(updateNoteRequestSchema),
+    validateUserRole(RoleBasedMapping.UPDATE_NOTES, "Update Note"),
     updateNote,
   )
   .delete(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.DELETE_NOTES, "Delete Note"),
     validate(deleteNoteRequestSchema),
+    validateUserRole(RoleBasedMapping.DELETE_NOTES, "Delete Note"),
     deleteNote,
   );
 

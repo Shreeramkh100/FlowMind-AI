@@ -24,8 +24,8 @@ projectMemberRouter
   .get(verifyJWT, validate(projectIdRequestSchema), getProjectMembers)
   .post(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.MANAGE_PROJECT_MEMBERS, "Add project member"),
     validate(addProjectMemberRequestSchema),
+    validateUserRole(RoleBasedMapping.MANAGE_PROJECT_MEMBERS, "Add project member"),
     addProjectMember,
   );
 
@@ -33,14 +33,14 @@ projectMemberRouter
   .route("/:userId")
   .put(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.MANAGE_PROJECT_MEMBERS, "Update member role"),
     validate(updateProjectMemberRequestSchema),
+    validateUserRole(RoleBasedMapping.MANAGE_PROJECT_MEMBERS, "Update member role"),
     updateMemberRole,
   )
   .delete(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.MANAGE_PROJECT_MEMBERS, "Remove member"),
     validate(deleteProjectMemberRequestSchema),
+    validateUserRole(RoleBasedMapping.MANAGE_PROJECT_MEMBERS, "Remove member"),
     deleteMemberRole,
   );
 

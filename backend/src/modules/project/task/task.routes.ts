@@ -27,14 +27,14 @@ taskRouter
   .route("/")
   .get(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.VIEW_TASKS, "Get Tasks"),
     validate(getAllTasksRequestSchema),
+    validateUserRole(RoleBasedMapping.VIEW_TASKS, "Get Tasks"),
     getAllTasks,
   )
   .post(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.CREATE_TASKS, "Create Task"),
     validate(createTaskRequestSchema),
+    validateUserRole(RoleBasedMapping.CREATE_TASKS, "Create Task"),
     createTask,
   );
 
@@ -42,23 +42,23 @@ taskRouter
   .route("/:taskId")
   .get(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.VIEW_TASKS, "Get Task"),
     validate(getTaskRequestSchema),
     checkTaskExists,
+    validateUserRole(RoleBasedMapping.VIEW_TASKS, "Get Task"),
     getTask,
   )
   .put(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.UPDATE_TASKS, "Update Task"),
     validate(updateTaskRequestSchema),
     checkTaskExists,
+    validateUserRole(RoleBasedMapping.UPDATE_TASKS, "Update Task"),
     updateTask,
   )
   .delete(
     verifyJWT,
-    validateUserRole(RoleBasedMapping.DELETE_TASKS, "Delete Task"),
     validate(deleteTaskRequestSchema),
     checkTaskExists,
+    validateUserRole(RoleBasedMapping.DELETE_TASKS, "Delete Task"),
     deleteTaskSubtasks,
   );
 

@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 import ProjectMember from "../../models/projectMember.models.js";
 import Project from "../../models/project.models.js";
 import Task from "../../models/task.models.js";
+import Note from "../../models/note.models.js";
 import Subtask from "../../models/subtask.models.js";
 import asyncHandler from "../../utils/asyncHandler.utils.js";
 import ApiResponse from "../../utils/apiResponse.utils.js";
@@ -178,7 +179,7 @@ const updateProject = asyncHandler(async (req, res) => {
   return res.status(200).json(new ApiResponse(200, "Project updated successfully"));
 });
 
-const deleteProject = asyncHandler(async (req, res) => {
+const deleteProjectAndRelatedData = asyncHandler(async (req, res) => {
   const { projectId } = req.params;
 
   if (typeof projectId !== "string") {
@@ -187,28 +188,25 @@ const deleteProject = asyncHandler(async (req, res) => {
 
   const projectObjectId = new mongoose.Types.ObjectId(projectId);
 
-  const project = await Project.findById(projectObjectId);
-
-  if (!project) {
-    throw new ApiError(404, "Project not found");
-  }
-
   const tasks = await Task.find({ project: projectObjectId }).select("_id").lean();
 
   const taskIds = tasks.map((task) => task._id);
-
-  // Delete all subtasks associated with the project's tasks
+  // Delete subtasks first
   await Subtask.deleteMany({ task: { $in: taskIds } });
 
-  // Delete all tasks belonging to the project
+  // Delete tasks
   await Task.deleteMany({ project: projectObjectId });
 
-  // Delete the project
-  await project.deleteOne();
+  // Delete notes
+  await Note.deleteMany({ project: projectObjectId });
 
-  return res
-    .status(200)
-    .json(new ApiResponse(200, "Project and all associated tasks and subtasks deleted successfully"));
+  // Delete project members
+  await ProjectMember.deleteMany({ project: projectObjectId });
+
+  // Delete project
+  await Project.deleteOne({ _id: projectObjectId });
+
+  return res.status(200).json(new ApiResponse(200, "Project and all associated data deleted successfully"));
 });
 
-export { getAllProjects, createProject, getProject, updateProject, deleteProject };
+export { getAllProjects, createProject, getProject, updateProject, deleteProjectAndRelatedData };
